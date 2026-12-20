@@ -40,7 +40,7 @@ window.PORTFOLIO_DATA = {
     nickname: "Bez",
     headline: "Diploma in Information Technology Student at Nanyang Polytechnic",
     summary:
-      "Technology-driven Diploma in Information Technology student at Nanyang Polytechnic (Director's List, AY 2026/27 Sem 1) with a strong foundation from ITE College Central's Higher Nitec in Immersive Applications & Game (Net GPA 3.9, CCA Gold Honors, 2x Director's List). Passionate about web development, cloud & AI tooling, interactive 3D applications, and practical IT problem-solving.",
+      "Technology-driven Diploma in Information Technology student at Nanyang Polytechnic (Director's List, AY 2026/27 Sem 1) with a strong foundation from ITE College Central's Higher Nitec in Immersive Applications & Game (Net GPA 3.9, CCA Gold Honors, 3x Director's List). Passionate about web development, cloud & AI tooling, interactive 3D applications, workflow automation, and practical IT problem-solving.",
     location: "Singapore",
     contact: {
       email: "your.email@example.com",
@@ -60,6 +60,8 @@ window.PORTFOLIO_DATA = {
       status: "Current",
       highlights: [
         "Admitted to the Director's List for Academic Year 2026/27 Semester 1",
+        "Completed International Research & Study Exchange Program at Chengdu Aeronautic Polytechnic University (Sep 2026)",
+        "Earned IBM SkillsBuild credentials in Web Development Fundamentals and UX Design Fundamentals (Jul 2026)",
         "AWS Student Builder Group participant at Singapore Institute of Technology (SIT)",
         "Attended GDG on Campus NYP Sign In with Google (Python Flask) Workshop",
         "Volunteered in DDAS Digital Literacy Workshop at Ang Mo Kio CC"
@@ -75,8 +77,8 @@ window.PORTFOLIO_DATA = {
       status: "Graduated",
       highlights: [
         "Graduated with Net GPA 3.9 and CCA Gold Honors (0.15 GPA Advantage Point)",
-        "2x Director's List recipient (Jul–Dec 2024 and Jan–Jun 2025)",
-        "Completed 7-month Industrial Attachment (IT) at RMA Contracts Pte Ltd",
+        "3x Director's List recipient (Jan–Jun 2023, Jul–Dec 2024, and Jan–Jun 2025)",
+        "Completed 7-month Industrial Attachment (IT) at RMA Contracts Pte Ltd with CEO Testimonial for workflow automation",
         "Cyber Games Club Office Bearer · 30 Service Hours & 56 Enrichment Hours",
         "Recipient of MOE Edusave EAGLES Award 2026 and MOE Edusave Skills Award 2026"
       ]
@@ -91,6 +93,7 @@ window.PORTFOLIO_DATA = {
         "Python (Flask)",
         "Sign In with Google (OAuth)",
         "Front-End UI Prototyping",
+        "Workflow Automation",
         "Requirements Analysis"
       ]
     },
@@ -168,6 +171,45 @@ window.PORTFOLIO_DATA = {
               filePath: "assets/poly/gdg-nyp-sign-in-with-google-flask.pdf",
               externalUrl: "",
               driveUrl: "https://drive.google.com/file/d/1ADVDOx8SeRoVxWNfkxOxZS00GMifaRmK/view?usp=sharing"
+            },
+            {
+              id: "poly-chengdu-exchange-2026",
+              title: "International Research & Study Exchange Program (Chengdu)",
+              issuer: "Chengdu Aeronautic Polytechnic University · Office of International Cooperation and Exchange",
+              date: "6 – 11 Sep 2026",
+              description:
+                "Successfully participated in and completed the International Research and Study Program organized by Chengdu Aeronautic Polytechnic University in Chengdu, China.",
+              tags: ["International Exchange", "Research & Study", "Chengdu", "Global Exposure"],
+              type: "image",
+              filePath: "assets/poly/chengdu-exchange-program-2026.jpeg",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1BcGaI-AcL9aJ2XvbwisA3_pFt73ekXvg/view?usp=sharing"
+            },
+            {
+              id: "poly-ibm-web-dev-fundamentals",
+              title: "IBM SkillsBuild — Web Development Fundamentals",
+              issuer: "IBM SkillsBuild · Credly Verified",
+              date: "24 Jul 2026",
+              description:
+                "Completed IBM SkillsBuild's Web Development Fundamentals credential covering modern front-end development, responsive web concepts, and web engineering best practices.",
+              tags: ["IBM SkillsBuild", "Web Development", "Credly Verified"],
+              type: "pdf",
+              filePath: "assets/poly/ibm-skillsbuild-web-dev-fundamentals.pdf",
+              externalUrl: "https://www.credly.com/badges/6390a887-f4a2-4f1a-a574-e8c8b6ed8578",
+              driveUrl: "https://drive.google.com/file/d/1P_KPmfck3M3e3RwFd4vSYFu8wpc1iR8x/view?usp=sharing"
+            },
+            {
+              id: "poly-ibm-ux-design-fundamentals",
+              title: "IBM SkillsBuild — User Experience Design Fundamentals",
+              issuer: "IBM SkillsBuild · Credly Verified",
+              date: "15 Jul 2026",
+              description:
+                "Completed IBM SkillsBuild's User Experience Design Fundamentals credential covering user-centered design, wireframing, usability testing, and UX methodologies.",
+              tags: ["IBM SkillsBuild", "UX Design", "Credly Verified"],
+              type: "pdf",
+              filePath: "assets/poly/ibm-skillsbuild-ux-design-fundamentals.pdf",
+              externalUrl: "https://www.credly.com/badges/935282fa-f5e0-47d3-b3f5-f54f61325bbb",
+              driveUrl: "https://drive.google.com/file/d/1q-uCQuWyDQzn13p6K4_33bidF0Lu8LU8/view?usp=sharing"
             }
           ]
         },
@@ -281,6 +323,19 @@ window.PORTFOLIO_DATA = {
           id: "certifications",
           label: "Certifications",
           items: [
+            {
+              id: "ite-higher-nitec-graduation",
+              title: "Higher National ITE Certificate in Immersive Applications & Game",
+              issuer: "Institute of Technical Education (ITE), Singapore",
+              date: "26 Dec 2025",
+              description:
+                "Official graduation certificate awarded upon completing the Higher Nitec in Immersive Applications & Game programme with Net GPA 3.9 and CCA Gold Honors.",
+              tags: ["Higher Nitec", "Graduation Certificate", "Immersive Applications & Game"],
+              type: "image",
+              filePath: "assets/ite/ite-higher-nitec-graduation-cert.jpeg",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1_JsZlI1XxZipS2SKB7I_4BdqROeiC76d/view?usp=sharing"
+            },
             {
               id: "ite-ai4i-foundations",
               title: "AI4I® — Foundations in AI",
@@ -430,6 +485,19 @@ window.PORTFOLIO_DATA = {
               driveUrl: "https://drive.google.com/file/d/1X9sSs_orS-7DP1s3NcKi6oIvi6It0UnX/view?usp=sharing"
             },
             {
+              id: "ite-rma-ceo-testimonial",
+              title: "CEO Testimonial — RMA Group (Genevieve Ngoh)",
+              issuer: "Genevieve Ngoh · Chief Executive Officer, RMA Group",
+              date: "17 Apr 2025",
+              description:
+                "Written testimonial from RMA Group's CEO commending Bezalel's initiative, accountability, cross-department collaboration, and workflow automation solutions that streamlined manual tasks and boosted team productivity.",
+              tags: ["CEO Testimonial", "Workflow Automation", "Internship", "RMA Group"],
+              type: "pdf",
+              filePath: "assets/ite/rma-ceo-testimonial-bezalel.pdf",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1YXiZQZXhfSUvag4A_CSZJRzDOFHhyk--/view?usp=sharing"
+            },
+            {
               id: "ite-directors-list-jan-jun-2025",
               title: "ITE Director's List — Jan to Jun 2025",
               issuer: "ITE College Central · School of Electronics & Info-Comm Technology",
@@ -454,6 +522,19 @@ window.PORTFOLIO_DATA = {
               filePath: "assets/ite/ite-directors-list-jul-dec-2024.pdf",
               externalUrl: "",
               driveUrl: "https://drive.google.com/file/d/1ITsFk8tpRHULMzUZjiQ81t82tQPClD4o/view?usp=sharing"
+            },
+            {
+              id: "ite-directors-list-jan-jun-2023",
+              title: "ITE Director's List — Jan to Jun 2023",
+              issuer: "ITE College Central · School of Electronics & Info-Comm Technology",
+              date: "Jan – Jun 2023",
+              description:
+                "Admitted to the Director's List for meritorious academic performance in Higher Nitec in Immersive Applications & Game.",
+              tags: ["Director's List", "Academic Excellence", "ITE College Central"],
+              type: "pdf",
+              filePath: "assets/ite/ite-directors-list-jan-jun-2023.pdf",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1ZCAsamEL_sZ3-87cmTSb5uwEpYxeKNV7/view?usp=sharing"
             },
             {
               id: "ite-moe-eagles-2026",
