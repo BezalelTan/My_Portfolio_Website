@@ -389,6 +389,11 @@
     github:
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
       '<path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+      "</svg>",
+    play:
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />' +
+      '<path d="M10 8.5L16 12L10 15.5V8.5Z" fill="currentColor" />' +
       "</svg>"
   };
 
@@ -815,9 +820,32 @@
       );
     }
 
+    if (type === "video" && imgSrc && !isEmbeddedMode()) {
+      return (
+        '<div class="card-media card-media--video is-clickable" role="button" tabindex="0" ' +
+        'data-action="preview" data-item-id="' +
+        idEsc +
+        '" aria-label="Watch demo video for ' +
+        titleEsc +
+        '">' +
+        '<video class="card-video" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;background:#0f172a;">' +
+        '<source src="' +
+        escapeHtml(imgSrc) +
+        '" type="video/mp4" />' +
+        "</video>" +
+        '<div class="card-zoom-overlay" style="opacity:1;background:rgba(15,23,42,0.28);">' +
+        '<span class="card-zoom-badge">' +
+        ICONS.play +
+        "<span>Watch Demo</span></span>" +
+        "</div>" +
+        "</div>"
+      );
+    }
+
     var bannerMeta = {
       pdf: { icon: ICONS.pdf, label: "PDF Document", clickable: true },
       pptx: { icon: ICONS.pptx, label: "Presentation Slides", clickable: true },
+      video: { icon: ICONS.play, label: "Demo Video", clickable: true },
       link: { icon: ICONS.link, label: "Interactive · Live", clickable: false },
       award: { icon: ICONS.award, label: "Honors & Recognition", clickable: true }
     };
@@ -918,6 +946,35 @@
           '<a href="' +
             escapeHtml(docUrl) +
             '" target="_blank" rel="noopener noreferrer" class="btn-sm">Download / View Slides ' +
+            ICONS.external +
+            "</a>"
+        );
+      }
+    } else if (type === "video") {
+      buttons.push(
+        '<button type="button" class="btn-sm btn-primary" data-action="preview" data-item-id="' +
+          idEsc +
+          '">Watch Demo</button>'
+      );
+      if (canOpenDoc) {
+        var videoLinkLabel =
+          item.driveUrl && String(item.driveUrl).trim()
+            ? "Open in Google Drive "
+            : "Download Video ";
+        buttons.push(
+          '<a href="' +
+            escapeHtml(docUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm">' +
+            videoLinkLabel +
+            ICONS.external +
+            "</a>"
+        );
+      }
+      if (extUrl) {
+        buttons.push(
+          '<a href="' +
+            escapeHtml(extUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm">Verify ' +
             ICONS.external +
             "</a>"
         );
@@ -1404,6 +1461,15 @@
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
     if (modalBody) {
+      var activeVideos = modalBody.querySelectorAll("video");
+      for (var i = 0; i < activeVideos.length; i++) {
+        try {
+          activeVideos[i].pause();
+          activeVideos[i].removeAttribute("src");
+        } catch (err) {
+          // Ignore playback cleanup errors
+        }
+      }
       modalBody.innerHTML = "";
     }
     if (modalActions) {
@@ -1576,6 +1642,50 @@
             ICONS.external +
             "</a>"
         );
+      }
+    } else if (type === "video") {
+      if (!isEmbeddedMode() && localFileUrl) {
+        modalBody.innerHTML =
+          '<video controls autoplay playsinline style="width:100%;max-height:70vh;border-radius:10px;background:#000;display:block;">' +
+          '<source src="' +
+          escapeHtml(localFileUrl) +
+          '" type="video/mp4" />' +
+          "Your browser does not support embedded video playback." +
+          "</video>";
+        footerButtons.push(
+          '<a href="' +
+            escapeHtml(driveUrl || localFileUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">' +
+            (driveUrl ? "Open in Google Drive " : "Open / Download Video ") +
+            ICONS.external +
+            "</a>"
+        );
+      } else if (driveUrl) {
+        modalBody.innerHTML =
+          '<iframe class="pdf-frame" src="' +
+          escapeHtml(toDrivePreviewUrl(driveUrl)) +
+          '" title="' +
+          escapeHtml(item.title) +
+          '" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+        footerButtons.push(
+          '<a href="' +
+            escapeHtml(driveUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Open in Google Drive ' +
+            ICONS.external +
+            "</a>"
+        );
+      } else {
+        modalBody.innerHTML =
+          '<div class="modal-doc-info">' +
+          '<span class="card-type-icon" aria-hidden="true">' +
+          ICONS.play +
+          "</span>" +
+          '<p class="modal-desc">' +
+          escapeHtml(item.description) +
+          "</p>" +
+          tagsHtml +
+          '<p class="modal-desc"><strong>Demo video hosted on Google Drive — link coming soon.</strong> Available upon request.</p>' +
+          "</div>";
       }
     } else if (type === "link") {
       modalBody.innerHTML =

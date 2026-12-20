@@ -79,6 +79,7 @@ window.PORTFOLIO_DATA = {
         "Graduated with Net GPA 3.9 and CCA Gold Honors (0.15 GPA Advantage Point)",
         "3x Director's List recipient (Jan–Jun 2023, Jul–Dec 2024, and Jan–Jun 2025)",
         "Completed 7-month Industrial Attachment (IT) at RMA Contracts Pte Ltd with CEO Testimonial for workflow automation",
+        "Participated in ITE Overseas Student Exchange Programme (OSEP) at Nanjing University of Industry Technology (Jun 2025)",
         "Cyber Games Club Office Bearer · 30 Service Hours & 56 Enrichment Hours",
         "Recipient of MOE Edusave EAGLES Award 2026 and MOE Edusave Skills Award 2026"
       ]
@@ -110,6 +111,7 @@ window.PORTFOLIO_DATA = {
       category: "Game & UX Design",
       items: [
         "Unity 3D Game Development",
+        "VR / OpenXR",
         "Interactive 3D Environments",
         "Design Thinking",
         "User Research & Prototyping"
@@ -264,6 +266,19 @@ window.PORTFOLIO_DATA = {
           id: "projects",
           label: "Projects",
           items: [
+            {
+              id: "ite-3d-pc-building-sim",
+              title: "3D PC Building Simulator (Unity VR/XR)",
+              issuer: "ITE College Central · Immersive Applications & Game Project",
+              date: "2025",
+              description:
+                "Interactive 3D VR/XR PC assembly simulation built in Unity with OpenXR, guiding users step-by-step through identifying, handling, and installing desktop hardware components in an immersive virtual workspace.",
+              tags: ["Unity 3D", "VR / OpenXR", "Interactive Simulation", "Demo Video"],
+              type: "video",
+              filePath: "",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1Teqdy1Zy2eDTTGSiavrTnrKCO3c7eVpC/view?usp=sharing"
+            },
             {
               id: "ite-heart-of-the-community",
               title: "Heart of the Community — 3D Game",
@@ -446,6 +461,32 @@ window.PORTFOLIO_DATA = {
           id: "contributions",
           label: "Contributions & CCA",
           items: [
+            {
+              id: "ite-osep-nanjing-reflection",
+              title: "ITE OSEP Nanjing — Personal Reflection Slides",
+              issuer: "ITE College Central · Overseas Student Exchange Programme (Nanjing, China)",
+              date: "17 – 27 Jun 2025",
+              description:
+                "Personal reflection deck from ITE's Overseas Student Exchange Programme in Nanjing covering Python software design, Huawei big data & networking, Linux cloud virtualization, AI weather prediction experiments at Nanjing University (NJU), and DeepSeek AI industry workflows.",
+              tags: ["OSEP Exchange", "Nanjing", "AI & Cloud", "Networking", "Reflection"],
+              type: "pdf",
+              filePath: "assets/ite/ite-osep-reflection-slides.pdf",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1J7jBxU8668okiip6rascLQ-aXEZPWfkU/view?usp=sharing"
+            },
+            {
+              id: "ite-osep-nanjing-report",
+              title: "ITE OSEP Nanjing — Study Report (NJUIT)",
+              issuer: "Nanjing University of Industry Technology (NJUIT) · ITE OSEP Group 2",
+              date: "17 – 27 Jun 2025",
+              description:
+                "Comprehensive overseas study report documenting technical modules, NJU experiential AI weather prediction labs, Huawei Technologies & China Telecom visits, OpenHarmony OS exploration, and cross-cultural observations in Nanjing.",
+              tags: ["OSEP Exchange", "NJUIT", "Huawei & OpenHarmony", "Study Report"],
+              type: "pdf",
+              filePath: "assets/ite/ite-osep-report.pdf",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/17lOS5gxMQQgFUBwLdBOtClKYs0lpBBX_/view?usp=sharing"
+            },
             {
               id: "ite-cca-gold-record",
               title: "ITE CCA Gold Record — Leadership, Service & Enrichment",
