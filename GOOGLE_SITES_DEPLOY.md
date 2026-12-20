@@ -2,7 +2,7 @@
 
 This folder contains two ready-to-use versions of your **Polytechnic & ITE Portfolio**:
 
-- **`google-sites-embed.html`** — 100% self-contained single HTML file (inlined CSS, JS, and all 8 optimized certificate/project images). Ready to paste directly into Google Sites.
+- **`google-sites-embed.html`** — 100% self-contained single HTML file (inlined CSS, JS, hash-routed multi-page views, all 24 Google Drive document links, and all 10 cloud-hosted certificate/project images). Ready to paste directly into Google Sites.
 - **`index.html` + `css/` + `js/` + `assets/`** — Standard multi-file website for GitHub Pages, Netlify, or Vercel hosting (supports direct PDF previews and PPTX slide downloads out of the box).
 
 ---
@@ -21,9 +21,9 @@ Best if you want your portfolio live on Google Sites right away with zero extern
 
 **What works immediately in Option A:**
 - Full responsive layout (desktop & mobile), navigation dropdowns, Polytechnic & ITE tabs, and Dark/Light theme toggle.
-- All 8 project & certificate images with click-to-zoom lightbox modals.
-- Live external links (Unity Play 3D game, Coursera credential verification links).
-- PDF & PPTX items display a clean recruiter-friendly notice (*"Document hosted on Google Drive — link coming soon"*) until you add Google Drive links (see Option B2 below).
+- All 10 project & certificate images (8 PNGs + 2 JPEGs: Chengdu Exchange & Higher National ITE Graduation Cert) with click-to-zoom lightbox modals.
+- Live external links (Unity Play 3D game, Coursera credential verification links, and IBM SkillsBuild Credly badge verification links).
+- All 24 Google Drive links are already wired in so PDFs preview directly inside the modal and PPTX slides/documents open cleanly on Google Drive.
 
 ---
 

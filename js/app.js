@@ -898,6 +898,15 @@
             "</a>"
         );
       }
+      if (extUrl) {
+        buttons.push(
+          '<a href="' +
+            escapeHtml(extUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm">Verify ' +
+            ICONS.external +
+            "</a>"
+        );
+      }
     } else if (type === "pptx") {
       buttons.push(
         '<button type="button" class="btn-sm btn-primary" data-action="preview" data-item-id="' +
@@ -1105,7 +1114,7 @@
       ) +
       "</p>" +
       "</div>" +
-      '<p class="overview-card-desc">Current Diploma in Information Technology journey at NYP — Director\'s List (AY 2026/27 Sem 1), AWS &amp; GDG workshops, and community digital literacy volunteering.</p>' +
+      '<p class="overview-card-desc">Current Diploma in Information Technology journey at NYP — Director\'s List (AY 2026/27 Sem 1), Chengdu International Research &amp; Study Exchange, IBM SkillsBuild credentials, AWS &amp; GDG workshops, and community digital literacy volunteering.</p>' +
       '<div class="overview-links">' +
       polyLinksHtml +
       "</div>" +
@@ -1123,7 +1132,7 @@
       ) +
       "</p>" +
       "</div>" +
-      '<p class="overview-card-desc">Graduated with Net GPA 3.9 and CCA Gold Honors — spanning Unity 3D game dev, UX &amp; web projects, AI4I &amp; Google IT certifications, 7-month IT internship, and MOE Edusave awards.</p>' +
+      '<p class="overview-card-desc">Graduated with Net GPA 3.9, 3x Director\'s List, and CCA Gold Honors — spanning Unity 3D game dev, UX &amp; web projects, AI4I &amp; Google IT certifications, 7-month IT internship with CEO Testimonial, and MOE Edusave awards.</p>' +
       '<div class="overview-links">' +
       iteLinksHtml +
       "</div>" +
@@ -1475,6 +1484,15 @@
           "</a>"
       );
     } else if (type === "pdf") {
+      if (extUrl) {
+        footerButtons.push(
+          '<a href="' +
+            escapeHtml(extUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm">Verify Credential ' +
+            ICONS.external +
+            "</a>"
+        );
+      }
       if (isEmbeddedMode() && driveUrl) {
         modalBody.innerHTML =
           '<iframe class="pdf-frame" src="' +
