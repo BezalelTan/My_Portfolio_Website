@@ -1,0 +1,4686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Bezalel Tan (Bez) — Nanyang Polytechnic Diploma in Information Technology student and ITE College Central Higher Nitec in Immersive Applications &amp; Game graduate." />
+  <title>Bezalel Tan (Bez) | Polytechnic &amp; ITE Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+/* ==========================================================================
+   Bezalel Tan (Bez) — Personal Portfolio Stylesheet
+   Clean, modern, minimalist, recruiter-friendly design system
+   Sections: Polytechnic (Royal Indigo/Blue) & ITE (Deep Teal)
+   Supports Light Mode (default) and Dark Mode ([data-theme="dark"])
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens & Theme Variables
+   -------------------------------------------------------------------------- */
+:root {
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+
+  /* Neutral Palette — Light Mode */
+  --bg-page: #fafbfc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-muted: #e2e8f0;
+  --header-bg: rgba(250, 251, 252, 0.86);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --border-color: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Polytechnic Accent — Royal Indigo / Blue */
+  --poly-accent: #2563eb;
+  --poly-accent-hover: #1d4ed8;
+  --poly-accent-soft: rgba(37, 99, 235, 0.1);
+  --poly-bg-tint: #f3f7ff;
+  --poly-badge-bg: #dbeafe;
+  --poly-badge-text: #1e40af;
+  --poly-border: rgba(37, 99, 235, 0.22);
+
+  /* ITE Accent — Crisp Deep Teal */
+  --ite-accent: #0d9488;
+  --ite-accent-hover: #0f766e;
+  --ite-accent-soft: rgba(13, 148, 136, 0.1);
+  --ite-bg-tint: #f0fdfa;
+  --ite-badge-bg: #ccfbf1;
+  --ite-badge-text: #115e59;
+  --ite-border: rgba(13, 148, 136, 0.24);
+
+  /* Semantic Section Defaults (overridden by .section-poly / .section-ite) */
+  --section-accent: var(--poly-accent);
+  --section-accent-hover: var(--poly-accent-hover);
+  --section-accent-soft: var(--poly-accent-soft);
+  --section-bg-tint: var(--bg-page);
+  --section-badge-bg: var(--poly-badge-bg);
+  --section-badge-text: var(--poly-badge-text);
+  --section-border: var(--border-color);
+
+  /* Card Media Type Accents */
+  --type-pdf-bg: #fef2f2;
+  --type-pdf-text: #b91c1c;
+  --type-pptx-bg: #fff7ed;
+  --type-pptx-text: #c2410c;
+  --type-link-bg: #eff6ff;
+  --type-link-text: #1d4ed8;
+  --type-award-bg: #fefce8;
+  --type-award-text: #a16207;
+
+  /* Elevation & Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --backdrop-bg: rgba(15, 23, 42, 0.68);
+
+  /* Radii & Layout */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --container-max: 1160px;
+  --header-height: 68px;
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Dark Mode Tokens */
+[data-theme="dark"] {
+  --bg-page: #0b1120;
+  --bg-surface: #111827;
+  --bg-surface-elevated: #172033;
+  --bg-subtle: #1e293b;
+  --bg-muted: #334155;
+  --header-bg: rgba(11, 17, 32, 0.86);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #0f172a;
+
+  --border-color: #1e293b;
+  --border-strong: #334155;
+
+  /* Polytechnic Accent — Dark Mode */
+  --poly-accent: #3b82f6;
+  --poly-accent-hover: #60a5fa;
+  --poly-accent-soft: rgba(59, 130, 246, 0.16);
+  --poly-bg-tint: rgba(37, 99, 235, 0.06);
+  --poly-badge-bg: rgba(59, 130, 246, 0.18);
+  --poly-badge-text: #93c5fd;
+  --poly-border: rgba(59, 130, 246, 0.3);
+
+  /* ITE Accent — Dark Mode */
+  --ite-accent: #14b8a6;
+  --ite-accent-hover: #2dd4bf;
+  --ite-accent-soft: rgba(20, 184, 166, 0.16);
+  --ite-bg-tint: rgba(20, 184, 166, 0.06);
+  --ite-badge-bg: rgba(20, 184, 166, 0.18);
+  --ite-badge-text: #5eead4;
+  --ite-border: rgba(20, 184, 166, 0.3);
+
+  /* Card Media Type Accents — Dark Mode */
+  --type-pdf-bg: rgba(239, 68, 68, 0.14);
+  --type-pdf-text: #fca5a5;
+  --type-pptx-bg: rgba(249, 115, 22, 0.14);
+  --type-pptx-text: #fdba74;
+  --type-link-bg: rgba(59, 130, 246, 0.15);
+  --type-link-text: #93c5fd;
+  --type-award-bg: rgba(234, 179, 8, 0.14);
+  --type-award-text: #fde047;
+
+  /* Shadows — Dark Mode */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.6);
+  --backdrop-bg: rgba(2, 6, 23, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Base Styles
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+main,
+.page-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--poly-accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Container & Section Anchor Offsets */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+/* --------------------------------------------------------------------------
+   3. Sticky Header & Navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--transition-base), border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.site-header.scrolled {
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: 24px;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--poly-accent), var(--ite-accent));
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  box-shadow: var(--shadow-xs);
+}
+
+.brand-sub,
+.brand-nick,
+.brand-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+/* Desktop Navigation */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link,
+.nav-dropdown > a,
+.nav-dropdown > button,
+.nav-dropdown-trigger,
+.dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-dropdown > a:hover,
+.nav-dropdown > button:hover,
+.nav-dropdown-trigger:hover,
+.dropdown-trigger:hover,
+.nav-dropdown:hover > .nav-dropdown-trigger,
+.nav-dropdown.open > .nav-dropdown-trigger,
+.nav-dropdown:hover > .dropdown-trigger,
+.nav-dropdown.open > .dropdown-trigger {
+  color: var(--text-primary);
+  background-color: var(--bg-subtle);
+}
+
+.nav-link.active,
+.nav-dropdown-trigger.active,
+.dropdown-trigger.active {
+  color: var(--text-primary);
+  font-weight: 600;
+  background-color: var(--bg-subtle);
+}
+
+.nav-dropdown[data-dropdown="polytechnic"] > .nav-dropdown-trigger.active,
+.nav-dropdown[data-section="polytechnic"] > .dropdown-trigger.active,
+.nav-link[href="#polytechnic"].active {
+  color: var(--poly-accent);
+  background-color: var(--poly-accent-soft);
+}
+
+.nav-dropdown[data-dropdown="ite"] > .nav-dropdown-trigger.active,
+.nav-dropdown[data-section="ite"] > .dropdown-trigger.active,
+.nav-link[href="#ite"].active {
+  color: var(--ite-accent);
+  background-color: var(--ite-accent-soft);
+}
+
+.chevron-icon,
+.dropdown-chevron,
+.nav-chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--transition-fast);
+  opacity: 0.7;
+}
+
+/* Dropdown Menu */
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Invisible hover bridge so moving mouse down into menu stays open */
+.nav-dropdown::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 12px;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 224px;
+  padding: 6px;
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast),
+    visibility var(--transition-fast);
+  z-index: 120;
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu,
+.nav-dropdown.open .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.nav-dropdown:hover .chevron-icon,
+.nav-dropdown.open .chevron-icon,
+.nav-dropdown:hover .dropdown-chevron,
+.nav-dropdown.open .dropdown-chevron,
+.nav-dropdown:hover .nav-chevron,
+.nav-dropdown.open .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.dropdown-item:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.dropdown-item.active {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.dropdown-item[data-jump-section="polytechnic"]:hover,
+.nav-dropdown[data-dropdown="polytechnic"] .dropdown-item:hover,
+.nav-dropdown[data-dropdown="polytechnic"] .dropdown-item.active,
+.dropdown-item[data-jump-section="polytechnic"].active {
+  background-color: var(--poly-accent-soft);
+  color: var(--poly-accent);
+}
+
+.dropdown-item[data-jump-section="ite"]:hover,
+.nav-dropdown[data-dropdown="ite"] .dropdown-item:hover,
+.nav-dropdown[data-dropdown="ite"] .dropdown-item.active,
+.dropdown-item[data-jump-section="ite"].active {
+  background-color: var(--ite-accent-soft);
+  color: var(--ite-accent);
+}
+
+/* Header Controls (Theme Toggle + Mobile Menu Button) */
+.nav-controls,
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+#theme-toggle,
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+#theme-toggle:hover,
+.theme-toggle:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+#theme-toggle svg,
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Light mode shows moon icon (to switch to dark); dark mode shows sun icon */
+#theme-toggle .icon-sun {
+  display: none;
+}
+
+#theme-toggle .icon-moon {
+  display: block;
+}
+
+[data-theme="dark"] #theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] #theme-toggle .icon-moon {
+  display: none;
+}
+
+#mobile-menu-btn,
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+#mobile-menu-btn:hover,
+.mobile-menu-btn:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+#mobile-menu-btn svg,
+.mobile-menu-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Mobile Navigation Drawer */
+.mobile-nav {
+  display: none;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  padding: 16px 20px 22px;
+  box-shadow: var(--shadow-md);
+}
+
+.mobile-nav.open {
+  display: block;
+}
+
+.mobile-nav-inner,
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast);
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  background-color: var(--bg-subtle);
+}
+
+.mobile-nav-link.active {
+  color: var(--poly-accent);
+}
+
+.mobile-nav-heading {
+  padding: 2px 0 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.mobile-nav-heading:hover {
+  background-color: transparent;
+}
+
+.mobile-nav-group {
+  margin-top: 2px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.mobile-nav-group-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.mobile-nav-group.group-poly .mobile-nav-group-title,
+.mobile-nav-heading[data-nav-section="polytechnic"] {
+  color: var(--poly-accent);
+}
+
+.mobile-nav-group.group-ite .mobile-nav-group-title,
+.mobile-nav-heading[data-nav-section="ite"] {
+  color: var(--ite-accent);
+}
+
+.mobile-sub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mobile-sub-btn,
+.mobile-sub-links button,
+.mobile-sub-links .dropdown-item {
+  width: auto;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.mobile-sub-btn:hover,
+.mobile-sub-links button:hover,
+.mobile-sub-links a:hover,
+.mobile-sub-links .dropdown-item:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.mobile-sub-btn.active {
+  font-weight: 600;
+  background-color: var(--poly-accent);
+  border-color: var(--poly-accent);
+  color: #ffffff;
+}
+
+.mobile-sub-btn[data-jump-section="polytechnic"]:hover,
+.mobile-nav-group.group-poly .mobile-sub-btn:hover {
+  border-color: var(--poly-border);
+  background-color: var(--poly-accent-soft);
+  color: var(--poly-accent);
+}
+
+.mobile-sub-btn[data-jump-section="polytechnic"].active,
+.mobile-nav-group.group-poly .mobile-sub-btn.active {
+  background-color: var(--poly-accent);
+  border-color: var(--poly-accent);
+  color: #ffffff;
+}
+
+.mobile-sub-btn[data-jump-section="ite"]:hover,
+.mobile-nav-group.group-ite .mobile-sub-btn:hover {
+  border-color: var(--ite-border);
+  background-color: var(--ite-accent-soft);
+  color: var(--ite-accent);
+}
+
+.mobile-sub-btn[data-jump-section="ite"].active,
+.mobile-nav-group.group-ite .mobile-sub-btn.active {
+  background-color: var(--ite-accent);
+  border-color: var(--ite-accent);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   4. Shared Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  transition: transform var(--transition-fast), background-color var(--transition-fast),
+    color var(--transition-fast), border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.btn-poly {
+  background-color: var(--poly-accent);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.24);
+}
+
+.btn-poly:hover {
+  background-color: var(--poly-accent-hover);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-ite {
+  background-color: var(--ite-accent);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.24);
+}
+
+.btn-ite:hover {
+  background-color: var(--ite-accent-hover);
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background-color: var(--section-accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--section-accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-ghost,
+.btn-outline {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:hover,
+.btn-outline:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--text-muted);
+}
+
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast), transform var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-sm:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.btn-sm.btn-primary,
+.btn-sm.btn-accent {
+  background-color: var(--section-accent);
+  border-color: var(--section-accent);
+  color: #ffffff;
+}
+
+.btn-sm.btn-primary:hover,
+.btn-sm.btn-accent:hover {
+  background-color: var(--section-accent-hover);
+  border-color: var(--section-accent-hover);
+}
+
+.btn-sm svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero Section
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  padding: 88px 0 80px;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 15% 15%, var(--poly-accent-soft), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 88% 25%, var(--ite-accent-soft), transparent 70%);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hero-inner,
+.hero-content {
+  max-width: 800px;
+}
+
+.status-pill,
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xs);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--poly-accent);
+  box-shadow: 0 0 0 3px var(--poly-accent-soft);
+}
+
+.hero h1,
+.hero-title {
+  font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.hero-nick {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.hero-highlight,
+.text-gradient {
+  background: linear-gradient(120deg, var(--poly-accent), var(--ite-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle,
+.hero-desc {
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 64ch;
+  margin-bottom: 28px;
+}
+
+.hero-metrics,
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.hero-metric,
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.hero-chip-poly {
+  background-color: var(--poly-badge-bg);
+  border-color: var(--poly-border);
+  color: var(--poly-badge-text);
+}
+
+.hero-chip-ite {
+  background-color: var(--ite-badge-bg);
+  border-color: var(--ite-border);
+  color: var(--ite-badge-text);
+}
+
+.hero-actions,
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   6. About & Education Section (2-Column Desktop Layout)
+   -------------------------------------------------------------------------- */
+.about-section {
+  padding: 84px 0;
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-heading-block,
+.about-header {
+  max-width: 680px;
+  margin-bottom: 44px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--poly-accent);
+  margin-bottom: 10px;
+}
+
+.section-heading-block h2,
+.about-section > .container > h2,
+.about-header h2 {
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  margin-bottom: 12px;
+}
+
+.section-heading-block p,
+.about-bio {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.about-grid,
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.about-subheading,
+.about-col-title,
+.subsection-heading {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* Education Timeline (Polytechnic on top, ITE below) */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-left: 28px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--poly-accent), var(--ite-accent));
+  border-radius: 2px;
+  opacity: 0.45;
+}
+
+.timeline-item {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.timeline-item:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline-item.timeline-poly,
+.timeline-item.is-poly,
+.timeline-item[data-level="poly"] {
+  border-left: 3px solid var(--poly-accent);
+}
+
+.timeline-item.timeline-ite,
+.timeline-item.is-ite,
+.timeline-item[data-level="ite"] {
+  border-left: 3px solid var(--ite-accent);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -29px;
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--poly-accent);
+  border: 3px solid var(--bg-page);
+  box-shadow: 0 0 0 2px var(--poly-accent-soft);
+}
+
+.timeline-item.timeline-ite .timeline-dot,
+.timeline-item.is-ite .timeline-dot,
+.timeline-item[data-level="ite"] .timeline-dot,
+.timeline-item:nth-child(2) .timeline-dot {
+  background-color: var(--ite-accent);
+  box-shadow: 0 0 0 2px var(--ite-accent-soft);
+}
+
+.timeline-top,
+.timeline-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.timeline-period {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.timeline-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--poly-badge-bg);
+  color: var(--poly-badge-text);
+}
+
+.timeline-item.timeline-ite .timeline-badge,
+.timeline-item.is-ite .timeline-badge,
+.timeline-item[data-level="ite"] .timeline-badge,
+.timeline-item:nth-child(2) .timeline-badge {
+  background-color: var(--ite-badge-bg);
+  color: var(--ite-badge-text);
+}
+
+.timeline-school,
+.timeline-item h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.timeline-program {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.timeline-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.timeline-highlights li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.timeline-highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.skill-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.skill-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.skill-card h3,
+.skill-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  line-height: 1.3;
+}
+
+/* --------------------------------------------------------------------------
+   7. Portfolio Sections — Polytechnic vs ITE Visual Separation
+   -------------------------------------------------------------------------- */
+.portfolio-section {
+  padding: 84px 0;
+  background-color: var(--section-bg-tint);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--transition-base);
+}
+
+.section-poly {
+  --section-accent: var(--poly-accent);
+  --section-accent-hover: var(--poly-accent-hover);
+  --section-accent-soft: var(--poly-accent-soft);
+  --section-bg-tint: var(--poly-bg-tint);
+  --section-badge-bg: var(--poly-badge-bg);
+  --section-badge-text: var(--poly-badge-text);
+  --section-border: var(--poly-border);
+}
+
+.section-ite {
+  --section-accent: var(--ite-accent);
+  --section-accent-hover: var(--ite-accent-hover);
+  --section-accent-soft: var(--ite-accent-soft);
+  --section-bg-tint: var(--ite-bg-tint);
+  --section-badge-bg: var(--ite-badge-bg);
+  --section-badge-text: var(--ite-badge-text);
+  --section-border: var(--ite-border);
+}
+
+/* Shared Section Header (clean vertical stack in About & Contact; accented banner in Portfolio) */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+.portfolio-section .section-header {
+  max-width: none;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--section-border);
+  border-left: 4px solid var(--section-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.section-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background-color: var(--section-badge-bg);
+  color: var(--section-badge-text);
+}
+
+.badge-poly {
+  background-color: var(--poly-badge-bg);
+  color: var(--poly-badge-text);
+}
+
+.badge-ite {
+  background-color: var(--ite-badge-bg);
+  color: var(--ite-badge-text);
+}
+
+.section-title,
+.section-header h2 {
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.section-subtitle {
+  font-size: 0.975rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* Tab Bar */
+.tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding: 6px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.tab-btn.active {
+  background-color: var(--section-accent);
+  color: #ffffff;
+  box-shadow: var(--shadow-xs);
+}
+
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.tab-btn.active .tab-count {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Portfolio Card */
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-base), box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--section-border);
+}
+
+/* Card Media (Image Thumbnail or Stylized Document/Award Banner) */
+.card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-color);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-media.is-clickable,
+.card-media[role="button"],
+.card-media--image {
+  cursor: zoom-in;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card:hover .card-media img {
+  transform: scale(1.03);
+}
+
+/* Zoom Overlay on Image Thumbnails */
+.card-zoom-overlay,
+.zoom-indicator,
+.card-zoom-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.36);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  pointer-events: none;
+}
+
+.card-zoom-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  background-color: rgba(15, 23, 42, 0.86);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-media:hover .card-zoom-overlay,
+.card-media:hover .zoom-indicator,
+.card-media:hover .card-zoom-hint,
+.card-media:focus-visible .card-zoom-overlay {
+  opacity: 1;
+}
+
+/* Document / Slides / Link / Award Banners */
+.card-banner,
+.card-media-banner {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--bg-subtle), var(--section-accent-soft));
+}
+
+.card-media--pdf .card-banner,
+.card-banner.type-pdf {
+  background: linear-gradient(135deg, var(--type-pdf-bg), var(--bg-subtle));
+  color: var(--type-pdf-text);
+}
+
+.card-media--pptx .card-banner,
+.card-banner.type-pptx {
+  background: linear-gradient(135deg, var(--type-pptx-bg), var(--bg-subtle));
+  color: var(--type-pptx-text);
+}
+
+.card-media--link .card-banner,
+.card-banner.type-link {
+  background: linear-gradient(135deg, var(--type-link-bg), var(--section-accent-soft));
+  color: var(--type-link-text);
+}
+
+.card-media--award .card-banner,
+.card-banner.type-award {
+  background: linear-gradient(135deg, var(--type-award-bg), var(--bg-subtle));
+  color: var(--type-award-text);
+}
+
+.card-type-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xs);
+  font-size: 1.35rem;
+}
+
+.card-type-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.card-type-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: inherit;
+}
+
+/* Card Body */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+  gap: 10px;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.card-issuer {
+  color: var(--section-accent);
+}
+
+.card-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.card-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Empty State Placeholder (e.g., Polytechnic Projects) */
+.empty-state {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 56px 28px;
+  background-color: var(--bg-surface);
+  border: 1.5px dashed var(--section-border);
+  border-radius: var(--radius-lg);
+  gap: 12px;
+}
+
+.empty-state-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--section-badge-bg);
+  color: var(--section-badge-text);
+  margin-bottom: 4px;
+}
+
+.empty-state-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.empty-state h3,
+.empty-state-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.empty-state p,
+.empty-state-desc {
+  max-width: 50ch;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   8. Contact Section & Footer
+   -------------------------------------------------------------------------- */
+.contact-section {
+  padding: 84px 0;
+  background-color: var(--bg-page);
+}
+
+.contact-header {
+  max-width: 620px;
+  margin-bottom: 36px;
+}
+
+.contact-header h2 {
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  margin-bottom: 10px;
+}
+
+.contact-header p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast), border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.contact-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--poly-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--bg-subtle);
+  color: var(--poly-accent);
+  flex-shrink: 0;
+}
+
+.contact-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.contact-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.contact-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.contact-value {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.footer-inner,
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-top-link {
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.footer-top-link:hover {
+  color: var(--poly-accent);
+}
+
+/* --------------------------------------------------------------------------
+   9. Preview / Lightbox Modal (#preview-modal)
+   -------------------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: var(--backdrop-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  width: min(920px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transform: translateY(10px) scale(0.98);
+  transition: transform var(--transition-base);
+}
+
+.modal-overlay.open .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+}
+
+.modal-heading,
+.modal-header-text {
+  min-width: 0;
+}
+
+#modal-title,
+.modal-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+#modal-meta,
+.modal-meta {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+#modal-close,
+.modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+#modal-close:hover,
+.modal-close:hover {
+  background-color: var(--bg-muted);
+  border-color: var(--border-strong);
+}
+
+.modal-body,
+#modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  background-color: var(--bg-page);
+}
+
+.modal-body img,
+.modal-preview-img {
+  display: block;
+  max-width: 100%;
+  max-height: 66vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  background-color: #ffffff;
+}
+
+.pdf-frame {
+  display: block;
+  width: 100%;
+  height: 66vh;
+  min-height: 400px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+}
+
+.modal-doc-info,
+.modal-notice {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 28px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.modal-doc-info p,
+.modal-notice p,
+.modal-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.modal-footer,
+#modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+}
+
+/* --------------------------------------------------------------------------
+   10. Multi-Page Layout Components (Home Overview, Subpage Hero, Breadcrumb, 404)
+   -------------------------------------------------------------------------- */
+
+/* Home Page Overview Cards */
+.overview-section {
+  padding: 64px 0 80px;
+  background-color: var(--bg-page);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-base), box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.overview-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.overview-card-poly {
+  border-top: 4px solid var(--poly-accent);
+  border-color: var(--poly-border);
+  background: linear-gradient(180deg, var(--poly-bg-tint) 0%, var(--bg-surface) 38%);
+}
+
+.overview-card-ite {
+  border-top: 4px solid var(--ite-accent);
+  border-color: var(--ite-border);
+  background: linear-gradient(180deg, var(--ite-bg-tint) 0%, var(--bg-surface) 38%);
+}
+
+.overview-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.overview-card-title,
+.overview-card h2,
+.overview-card h3 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.overview-card-subtitle,
+.overview-card-desc {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.overview-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.overview-links a,
+.overview-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast), transform var(--transition-fast);
+}
+
+.overview-links a:hover,
+.overview-link:hover {
+  transform: translateY(-1px);
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.overview-card-poly .overview-links a:hover,
+.overview-card-poly .overview-link:hover {
+  background-color: var(--poly-accent-soft);
+  border-color: var(--poly-border);
+  color: var(--poly-accent);
+}
+
+.overview-card-ite .overview-links a:hover,
+.overview-card-ite .overview-link:hover {
+  background-color: var(--ite-accent-soft);
+  border-color: var(--ite-border);
+  color: var(--ite-accent);
+}
+
+.overview-quick-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* Dedicated Subpage Header, Breadcrumb & Sibling Subnav Pills */
+.page-hero {
+  padding: 44px 0 36px;
+  background-color: var(--section-bg-tint);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.page-hero.section-poly {
+  background-image: radial-gradient(ellipse 60% 70% at 12% 10%, var(--poly-accent-soft), transparent 72%);
+}
+
+.page-hero.section-ite {
+  background-image: radial-gradient(ellipse 60% 70% at 12% 10%, var(--ite-accent-soft), transparent 72%);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.breadcrumb a {
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.breadcrumb a:hover {
+  color: var(--section-accent);
+}
+
+.breadcrumb-sep {
+  opacity: 0.55;
+  user-select: none;
+}
+
+.breadcrumb-current,
+.breadcrumb [aria-current="page"] {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.page-hero .section-title,
+.page-hero h1 {
+  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+  font-weight: 800;
+  margin-top: 10px;
+  margin-bottom: 8px;
+}
+
+.page-hero .section-subtitle {
+  max-width: 68ch;
+}
+
+.subnav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 6px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.subnav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.subnav-pill:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.subnav-pill.active {
+  background-color: var(--section-accent);
+  color: #ffffff;
+  box-shadow: var(--shadow-xs);
+}
+
+.subnav-pill.active .tab-count {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.subpage-content {
+  padding: 44px 0 80px;
+  flex: 1;
+}
+
+/* 404 Not Found Section */
+.not-found-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 0;
+  background-image:
+    radial-gradient(ellipse 55% 50% at 20% 25%, var(--poly-accent-soft), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 80% 75%, var(--ite-accent-soft), transparent 70%);
+}
+
+.not-found-card {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 48px 36px;
+  text-align: center;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.not-found-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--poly-badge-bg);
+  color: var(--poly-badge-text);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.not-found-title,
+.not-found-card h1 {
+  font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.not-found-desc,
+.not-found-card p {
+  font-size: 0.975rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 44ch;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   11. Responsive Breakpoints (Desktop 1280+, Tablet 768, Mobile 375)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1040px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-grid,
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+
+  #mobile-menu-btn,
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .contact-grid,
+  .overview-grid,
+  .overview-quick-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .container,
+  .nav-container {
+    padding-inline: 16px;
+  }
+
+  .hero {
+    padding: 56px 0 52px;
+  }
+
+  .about-section,
+  .portfolio-section,
+  .contact-section {
+    padding: 56px 0;
+  }
+
+  .portfolio-section .section-header {
+    padding: 20px;
+  }
+
+  .cards-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .tab-bar,
+  .subnav-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: 100%;
+  }
+
+  .tab-bar::-webkit-scrollbar,
+  .subnav-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .overview-section {
+    padding: 44px 0 56px;
+  }
+
+  .overview-card {
+    padding: 22px 20px;
+  }
+
+  .overview-links {
+    grid-template-columns: 1fr;
+  }
+
+  .page-hero {
+    padding: 32px 0 28px;
+  }
+
+  .subpage-content {
+    padding: 32px 0 56px;
+  }
+
+  .not-found-card {
+    padding: 36px 22px;
+  }
+
+  .hero-actions,
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn,
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .timeline {
+    padding-left: 22px;
+  }
+
+  .timeline-item {
+    padding: 18px;
+  }
+
+  .timeline-dot {
+    left: -23px;
+  }
+
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .modal-header {
+    padding: 14px 16px;
+  }
+
+  .modal-body,
+  #modal-body {
+    padding: 16px;
+  }
+
+  .modal-footer,
+  #modal-actions {
+    padding: 12px 16px;
+  }
+
+  .pdf-frame {
+    height: 55vh;
+    min-height: 300px;
+  }
+
+  .footer-inner,
+  .site-footer .container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+  </style>
+</head>
+<body data-page="home" data-base="./">
+  <header class="site-header" id="site-header"></header>
+
+  <main id="page-main" class="page-main"></main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <div id="preview-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div class="modal-heading">
+          <h3 id="modal-title" class="modal-title">Preview</h3>
+          <p id="modal-meta" class="modal-meta"></p>
+        </div>
+        <button type="button" id="modal-close" class="icon-btn modal-close" aria-label="Close preview">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-actions" class="modal-footer"></div>
+    </div>
+  </div>
+
+    <script>
+    window.IS_GOOGLE_SITES_EMBED = true;
+  </script>
+  <script>
+/**
+ * ============================================================================
+ *  BEZALEL TAN (BEZ) — PORTFOLIO DATA
+ * ============================================================================
+ *  Single source of truth for the entire portfolio website.
+ *
+ *  HOW TO ADD NEW POLYTECHNIC ITEMS (Projects, Certs, Contributions, Honors):
+ *  1. Place any image (.png/.jpg), PDF (.pdf), or slide deck (.pptx) inside:
+ *       portfolio/assets/poly/
+ *     using a clean lowercase kebab-case filename (e.g. my-project.png).
+ *  2. Find `sections.poly.tabs` below, pick the matching tab (`projects`,
+ *     `certifications`, `contributions`, or `honors`), and add a new object
+ *     to its `items` array using this schema:
+ *
+ *     {
+ *       id: "poly-unique-slug",
+ *       title: "Project or Certificate Title",
+ *       issuer: "Nanyang Polytechnic · Module / Organization",
+ *       date: "Month YYYY",
+ *       description: "Short 1-2 sentence summary of what you built or achieved.",
+ *       tags: ["Skill 1", "Skill 2"],
+ *       type: "image", // "image" | "pdf" | "pptx" | "link" | "award"
+ *       filePath: "assets/poly/my-file.png", // or "" for link/award
+ *       externalUrl: "", // live demo, GitHub repo, or verification URL
+ *       driveUrl: ""     // optional Google Drive share link for Google Sites
+ *     }
+ *
+ *  HOW TO ADD GOOGLE DRIVE LINKS (for Google Sites Embed):
+ *  - Upload any PDF or PPTX to Google Drive, set sharing to
+ *    "Anyone with the link -> Viewer", and paste the URL into `driveUrl`.
+ *  - When `driveUrl` is set, the site automatically prefers it for viewing
+ *    and downloading documents inside Google Sites.
+ * ============================================================================
+ */
+
+window.PORTFOLIO_DATA = {
+  profile: {
+    name: "Bezalel Tan",
+    fullName: "Bezalel Tan Tiong Ghee",
+    nickname: "Bez",
+    headline: "Diploma in Information Technology Student at Nanyang Polytechnic",
+    summary:
+      "Technology-driven Diploma in Information Technology student at Nanyang Polytechnic (Director's List, AY 2026/27 Sem 1) with a strong foundation from ITE College Central's Higher Nitec in Immersive Applications & Game (Net GPA 3.9, CCA Gold Honors, 2x Director's List). Passionate about web development, cloud & AI tooling, interactive 3D applications, and practical IT problem-solving.",
+    location: "Singapore",
+    contact: {
+      email: "your.email@example.com",
+      linkedin: "https://linkedin.com/in/your-profile",
+      github: "https://github.com/your-username"
+    }
+  },
+
+  education: [
+    {
+      id: "edu-poly",
+      level: "poly",
+      institution: "Nanyang Polytechnic",
+      school: "School of Information Technology",
+      program: "Diploma in Information Technology",
+      period: "AY 2026/27 – Present",
+      status: "Current",
+      highlights: [
+        "Admitted to the Director's List for Academic Year 2026/27 Semester 1",
+        "AWS Student Builder Group participant at Singapore Institute of Technology (SIT)",
+        "Attended GDG on Campus NYP Sign In with Google (Python Flask) Workshop",
+        "Volunteered in DDAS Digital Literacy Workshop at Ang Mo Kio CC"
+      ]
+    },
+    {
+      id: "edu-ite",
+      level: "ite",
+      institution: "ITE College Central",
+      school: "School of Electronics & Info-Comm Technology",
+      program: "Higher Nitec in Immersive Applications & Game",
+      period: "Jan 2023 – Oct 2025",
+      status: "Graduated",
+      highlights: [
+        "Graduated with Net GPA 3.9 and CCA Gold Honors (0.15 GPA Advantage Point)",
+        "2x Director's List recipient (Jul–Dec 2024 and Jan–Jun 2025)",
+        "Completed 7-month Industrial Attachment (IT) at RMA Contracts Pte Ltd",
+        "Cyber Games Club Office Bearer · 30 Service Hours & 56 Enrichment Hours",
+        "Recipient of MOE Edusave EAGLES Award 2026 and MOE Edusave Skills Award 2026"
+      ]
+    }
+  ],
+
+  skills: [
+    {
+      category: "Web & App Development",
+      items: [
+        "HTML5 & CSS3",
+        "Python (Flask)",
+        "Sign In with Google (OAuth)",
+        "Front-End UI Prototyping",
+        "Requirements Analysis"
+      ]
+    },
+    {
+      category: "Cloud & AI",
+      items: [
+        "AWS Cloud Fundamentals",
+        "Amazon Q & Q Business",
+        "AI Foundations (AI4I / AI4E)",
+        "Digitalization & Sustainability"
+      ]
+    },
+    {
+      category: "Game & UX Design",
+      items: [
+        "Unity 3D Game Development",
+        "Interactive 3D Environments",
+        "Design Thinking",
+        "User Research & Prototyping"
+      ]
+    },
+    {
+      category: "IT Infrastructure & Security",
+      items: [
+        "Computer Networking",
+        "Operating Systems",
+        "System Administration",
+        "IT Security & Cybersecurity Foundations",
+        "Technical Support"
+      ]
+    }
+  ],
+
+  sections: {
+    poly: {
+      id: "polytechnic",
+      title: "Polytechnic",
+      subtitle: "Nanyang Polytechnic · Diploma in Information Technology",
+      badge: "Current · School of IT",
+      tabs: [
+        {
+          id: "projects",
+          label: "Projects",
+          emptyTitle: "Polytechnic Projects Coming Soon",
+          emptyMessage:
+            "New Diploma in Information Technology projects will be added here over the coming semesters.",
+          items: []
+        },
+        {
+          id: "certifications",
+          label: "Certifications",
+          items: [
+            {
+              id: "poly-aws-sbg-sit",
+              title: "AWS Student Builder Group — Certificate of Achievement",
+              issuer: "Amazon Web Services (AWS) · Singapore Institute of Technology (SIT)",
+              date: "2026",
+              description:
+                "Recognized for outstanding achievement in a local AWS Student Builder Group hosted at Singapore Institute of Technology (SIT).",
+              tags: ["AWS", "Cloud Computing", "Student Builder Group"],
+              type: "pdf",
+              filePath: "assets/poly/aws-student-builder-group-sit.pdf",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1pXYcO-wTaQ3dGc2TtnGDgvJEmR4Gyvo6/view?usp=sharing"
+            },
+            {
+              id: "poly-gdg-nyp-flask",
+              title: "Sign In with Google (Python Flask) Workshop",
+              issuer: "Google Developer Group (GDG) on Campus · Nanyang Polytechnic",
+              date: "21 Nov 2026",
+              description:
+                "Participated in and contributed to a hands-on workshop implementing Google OAuth authentication in a Python Flask web application.",
+              tags: ["Python", "Flask", "Google OAuth", "Web Development"],
+              type: "pdf",
+              filePath: "assets/poly/gdg-nyp-sign-in-with-google-flask.pdf",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1ADVDOx8SeRoVxWNfkxOxZS00GMifaRmK/view?usp=sharing"
+            }
+          ]
+        },
+        {
+          id: "contributions",
+          label: "Contributions",
+          items: [
+            {
+              id: "poly-ddas-volunteer",
+              title: "DDAS Digital Literacy Workshop Volunteer",
+              issuer: "Digital Defence Alliance Singapore (DDAS) · Ang Mo Kio CC",
+              date: "26 Jul 2026",
+              description:
+                "Awarded Certificate of Appreciation for volunteering at the DDAS Digital Literacy Workshop at Ang Mo Kio Community Club, helping community members build safe digital habits.",
+              tags: ["Volunteering", "Digital Literacy", "Community Outreach"],
+              type: "pdf",
+              filePath: "assets/poly/ddas-digital-literacy-volunteer.pdf",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1k_2KWKM79HcZu0ordGiwzckYoL800H-2/view?usp=sharing"
+            }
+          ]
+        },
+        {
+          id: "honors",
+          label: "Director's List & Honors",
+          items: [
+            {
+              id: "poly-directors-list-ay2627-sem1",
+              title: "NYP Director's List — AY 2026/27 Semester 1",
+              issuer: "Nanyang Polytechnic · School of Information Technology",
+              date: "AY 2026/27 Sem 1",
+              description:
+                "Admitted to the Director's List for outstanding academic performance in the Diploma in Information Technology programme.",
+              tags: ["Director's List", "Academic Excellence", "NYP School of IT"],
+              type: "pdf",
+              filePath: "assets/poly/nyp-directors-list-ay2627-sem1.pdf",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1I3zeTEkk4T1cljhy26GcP5TMvMzZSgpJ/view?usp=sharing"
+            }
+          ]
+        }
+      ]
+    },
+
+    ite: {
+      id: "ite",
+      title: "ITE",
+      subtitle: "ITE College Central · Higher Nitec in Immersive Applications & Game",
+      badge: "2023 – 2025 · Net GPA 3.9 · CCA Gold",
+      tabs: [
+        {
+          id: "projects",
+          label: "Projects",
+          items: [
+            {
+              id: "ite-heart-of-the-community",
+              title: "Heart of the Community — 3D Game",
+              issuer: "ITE College Central · 3D Game Development Project",
+              date: "2024",
+              description:
+                "Interactive 3D game developed in Unity around three core themes: Sustainability, Hospitality, and Education. Playable directly in the browser on Unity Play.",
+              tags: ["Unity 3D", "Game Development", "Sustainability", "Interactive Media"],
+              type: "link",
+              filePath: "",
+              externalUrl:
+                "https://play.unity.com/en/games/38a265b9-269e-4e70-ac00-9e402d00b284/heartofthecommunity",
+              driveUrl: ""
+            },
+            {
+              id: "ite-mcdonalds-kiosk-dt",
+              title: "McDonald's Self-Service Kiosk Redesign",
+              issuer: "ITE College Central · Design Thinking Project (Group 7)",
+              date: "2024",
+              description:
+                "Applied the Design Thinking methodology—empathy, problem definition, ideation, and prototyping—to streamline usability and accessibility for McDonald's self-service kiosks.",
+              tags: ["Design Thinking", "UX Research", "Prototyping", "Presentation"],
+              type: "pptx",
+              filePath: "assets/ite/design-thinking-mcdonalds-kiosk.pptx",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1WNFXrM0Hhg1ENgdkyfTBFwyHByWnVdf6/view?usp=sharing"
+            },
+            {
+              id: "ite-sdp-mental-wellness",
+              title: "The Therapist — Mental Wellness App",
+              issuer: "ITE College Central · Software Development Practices Project",
+              date: "2024",
+              description:
+                "Designed a front-end application solution addressing a client problem statement through structured requirements gathering, separating functional and non-functional requirements.",
+              tags: ["Software Engineering", "Requirements Gathering", "Front-End UI", "UX"],
+              type: "pptx",
+              filePath: "assets/ite/sdp-mental-wellness-app.pptx",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1PRTIHhscN2KlGfZQGyAVjaL_1i89i5M_/view?usp=sharing"
+            },
+            {
+              id: "ite-webdev-slack-fashion",
+              title: "Slack Online Fashion Store",
+              issuer: "ITE College Central · Web Development Project",
+              date: "Mar 2024",
+              description:
+                "Hand-coded multi-page e-commerce storefront (Home, Products, About Us, Contact Us) built from scratch using pure HTML and CSS, inspired by modern sportswear and apparel brands.",
+              tags: ["HTML5", "CSS3", "Web Design", "Hand-Coded"],
+              type: "image",
+              filePath: "https://lh3.googleusercontent.com/d/1irUfTAO0u-F3aTFIAmtCP2z1X5huafHV=w1400",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1irUfTAO0u-F3aTFIAmtCP2z1X5huafHV/view?usp=sharing"
+            }
+          ]
+        },
+        {
+          id: "certifications",
+          label: "Certifications",
+          items: [
+            {
+              id: "ite-ai4i-foundations",
+              title: "AI4I® — Foundations in AI",
+              issuer: "AI Singapore",
+              date: "19 Oct 2024",
+              description:
+                "Completed AI Singapore's AI for Industry (AI4I®) Foundations in AI programme, covering core artificial intelligence concepts, data literacy, and real-world applications.",
+              tags: ["Artificial Intelligence", "AI Singapore", "Data Literacy"],
+              type: "image",
+              filePath: "https://lh3.googleusercontent.com/d/12ucKxyrKTMEEqpTVdNcFMqlP-p4NKkSf=w1400",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/12ucKxyrKTMEEqpTVdNcFMqlP-p4NKkSf/view?usp=sharing"
+            },
+            {
+              id: "ite-dig-sustainability-2025",
+              title: "ITE Digitalization & Sustainability Challenge 2025",
+              issuer: "Institute of Technical Education, Singapore",
+              date: "May – Nov 2025",
+              description:
+                "Awarded Certificate of Participation for competing in the ITE Digitalization & Sustainability Challenge 2025 from 5 May 2025 to 13 Nov 2025.",
+              tags: ["Digitalization", "Sustainability", "Innovation Challenge"],
+              type: "pdf",
+              filePath: "assets/ite/ite-digitalization-sustainability-challenge-2025.pdf",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/16GlytUmTwQN3JGVv3zWDNBgiZFwJm0fJ/view?usp=sharing"
+            },
+            {
+              id: "ite-google-cybersecurity",
+              title: "Foundations of Cybersecurity",
+              issuer: "Google · Coursera",
+              date: "17 Feb 2024",
+              description:
+                "Completed Google's Foundations of Cybersecurity course covering core security principles, threat landscapes, risk frameworks, and defensive security fundamentals.",
+              tags: ["Cybersecurity", "Google", "Coursera"],
+              type: "image",
+              filePath: "https://lh3.googleusercontent.com/d/1AjTF0EYeF4DjbzyZ01RRmN3QSfmoNmmT=w1400",
+              externalUrl: "https://coursera.org/verify/H5X5QJHSWJUJ",
+              driveUrl: "https://drive.google.com/file/d/1AjTF0EYeF4DjbzyZ01RRmN3QSfmoNmmT/view?usp=sharing"
+            },
+            {
+              id: "ite-google-it-security",
+              title: "IT Security: Defense against the digital dark arts",
+              issuer: "Google · Coursera",
+              date: "6 Aug 2023",
+              description:
+                "Covered encryption, authentication, network security, system hardening, and creating a culture of security in IT environments.",
+              tags: ["IT Security", "Encryption", "Google", "Coursera"],
+              type: "image",
+              filePath: "https://lh3.googleusercontent.com/d/1RB5dERLwpzSizePvcNx-ZBOgShQ9XtiZ=w1400",
+              externalUrl: "https://coursera.org/verify/V74FKVEDGLYD",
+              driveUrl: "https://drive.google.com/file/d/1RB5dERLwpzSizePvcNx-ZBOgShQ9XtiZ/view?usp=sharing"
+            },
+            {
+              id: "ite-google-sysadmin",
+              title: "System Administration and IT Infrastructure Services",
+              issuer: "Google · Coursera",
+              date: "16 Jul 2023",
+              description:
+                "Learned directory services, IT infrastructure deployment, cloud administration, data recovery, and enterprise system maintenance.",
+              tags: ["System Administration", "IT Infrastructure", "Google", "Coursera"],
+              type: "image",
+              filePath: "https://lh3.googleusercontent.com/d/1mu4K01DpkEVXXZcbxYZ1MzF_b5aH5kfc=w1400",
+              externalUrl: "https://coursera.org/verify/D6Q7RRKDERCS",
+              driveUrl: "https://drive.google.com/file/d/1mu4K01DpkEVXXZcbxYZ1MzF_b5aH5kfc/view?usp=sharing"
+            },
+            {
+              id: "ite-google-os",
+              title: "Operating Systems and You: Becoming a Power User",
+              issuer: "Google · Coursera",
+              date: "8 Jun 2023",
+              description:
+                "Hands-on command-line administration, file systems, package management, process monitoring, and troubleshooting across Windows and Linux.",
+              tags: ["Operating Systems", "Linux & Windows", "Google", "Coursera"],
+              type: "image",
+              filePath: "https://lh3.googleusercontent.com/d/1TNycNLCbXTA7J9Yd2bTOg96-QhELT_Tw=w1400",
+              externalUrl: "https://coursera.org/verify/PCG8GSD7Y3LB",
+              driveUrl: "https://drive.google.com/file/d/1TNycNLCbXTA7J9Yd2bTOg96-QhELT_Tw/view?usp=sharing"
+            },
+            {
+              id: "ite-google-networking",
+              title: "The Bits and Bytes of Computer Networking",
+              issuer: "Google · Coursera",
+              date: "8 May 2023",
+              description:
+                "Studied TCP/IP, DNS, DHCP, routing, cloud networking fundamentals, and network troubleshooting methodologies.",
+              tags: ["Networking", "TCP/IP", "Google", "Coursera"],
+              type: "image",
+              filePath: "https://lh3.googleusercontent.com/d/1uUufl_UbcLcicBT8NvEgilmU9f4kZS2m=w1400",
+              externalUrl: "https://coursera.org/verify/BWSPX3LHGXD2",
+              driveUrl: "https://drive.google.com/file/d/1uUufl_UbcLcicBT8NvEgilmU9f4kZS2m/view?usp=sharing"
+            },
+            {
+              id: "ite-google-tech-support",
+              title: "Technical Support Fundamentals",
+              issuer: "Google · Coursera",
+              date: "17 Apr 2023",
+              description:
+                "Built core IT support skills including computer hardware, software troubleshooting, networking basics, and structured customer support.",
+              tags: ["IT Support", "Hardware & Software", "Google", "Coursera"],
+              type: "image",
+              filePath: "https://lh3.googleusercontent.com/d/1J4l8LgRteBsnZJLwC4Z5AYC0g0t2Hmyy=w1400",
+              externalUrl: "https://coursera.org/verify/58T9XAQ85WK2",
+              driveUrl: "https://drive.google.com/file/d/1J4l8LgRteBsnZJLwC4Z5AYC0g0t2Hmyy/view?usp=sharing"
+            }
+          ]
+        },
+        {
+          id: "contributions",
+          label: "Contributions & CCA",
+          items: [
+            {
+              id: "ite-cca-gold-record",
+              title: "ITE CCA Gold Record — Leadership, Service & Enrichment",
+              issuer: "ITE College Central · PRAISE CCA Gold (20 Marks · 0.15 GPA Advantage)",
+              date: "Jan 2023 – Oct 2025",
+              description:
+                "Served as Cyber Games Club Office Bearer (2025) and completed 30 Service Hours (Salvation Army mural painting at Westlite Kranji Link, Migrant Worker IT Training Workshop, Hao Ren Hao Shi grocery distribution in Toa Payoh, Earth Hour 2025) alongside 56 Enrichment Hours (AWS Amazon Q & Q Business web app workshop, Singapore Design Week hackathon, AI4E, and ICT Bootcamp).",
+              tags: [
+                "CCA Gold",
+                "Cyber Games Club Office Bearer",
+                "30 Service Hours",
+                "56 Enrichment Hours",
+                "AWS Amazon Q"
+              ],
+              type: "award",
+              filePath: "",
+              externalUrl: "",
+              driveUrl: ""
+            }
+          ]
+        },
+        {
+          id: "honors",
+          label: "Internship & Honors",
+          items: [
+            {
+              id: "ite-internship-rma",
+              title: "Industrial Attachment — RMA Contracts Pte Ltd",
+              issuer: "RMA Contracts Pte Ltd (IT Department)",
+              date: "16 Sep 2024 – 17 Apr 2025",
+              description:
+                "Successfully completed a 7-month Industrial Attachment with RMA Contracts Pte Ltd's IT team, gaining real-world workplace experience in IT operations and enterprise support.",
+              tags: ["Internship", "Industrial Attachment", "IT Operations"],
+              type: "pdf",
+              filePath: "assets/ite/ite-internship-rma-contracts.pdf",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1X9sSs_orS-7DP1s3NcKi6oIvi6It0UnX/view?usp=sharing"
+            },
+            {
+              id: "ite-directors-list-jan-jun-2025",
+              title: "ITE Director's List — Jan to Jun 2025",
+              issuer: "ITE College Central · School of Electronics & Info-Comm Technology",
+              date: "Jan – Jun 2025",
+              description:
+                "Admitted to the Director's List for meritorious academic performance in Higher Nitec in Immersive Applications & Game.",
+              tags: ["Director's List", "Academic Excellence", "ITE College Central"],
+              type: "pdf",
+              filePath: "assets/ite/ite-directors-list-jan-jun-2025.pdf",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1q9CPW10kTMk9CRxJbxH4jeOxDdCKz5rO/view?usp=sharing"
+            },
+            {
+              id: "ite-directors-list-jul-dec-2024",
+              title: "ITE Director's List — Jul to Dec 2024",
+              issuer: "ITE College Central · School of Electronics & Info-Comm Technology",
+              date: "Jul – Dec 2024",
+              description:
+                "Admitted to the Director's List for meritorious academic performance in Higher Nitec in Immersive Applications & Game.",
+              tags: ["Director's List", "Academic Excellence", "ITE College Central"],
+              type: "pdf",
+              filePath: "assets/ite/ite-directors-list-jul-dec-2024.pdf",
+              externalUrl: "",
+              driveUrl: "https://drive.google.com/file/d/1ITsFk8tpRHULMzUZjiQ81t82tQPClD4o/view?usp=sharing"
+            },
+            {
+              id: "ite-moe-eagles-2026",
+              title: "MOE Edusave Award for Achievement, Good Leadership and Service (EAGLES) 2026",
+              issuer: "Ministry of Education (MOE), Singapore",
+              date: "2026",
+              description:
+                "Awarded by the Ministry of Education in recognition of leadership qualities, service to the community and school, excellence in non-academic activities, and good conduct.",
+              tags: ["MOE Edusave", "EAGLES Award", "Leadership & Service"],
+              type: "award",
+              filePath: "",
+              externalUrl: "",
+              driveUrl: ""
+            },
+            {
+              id: "ite-moe-skills-2026",
+              title: "MOE Edusave Skills Award 2026",
+              issuer: "Ministry of Education (MOE), Singapore",
+              date: "2026",
+              description:
+                "Awarded by the Ministry of Education to graduating ITE students who demonstrated outstanding professional and soft skills throughout their course of study.",
+              tags: ["MOE Edusave", "Skills Award", "Technical Excellence"],
+              type: "award",
+              filePath: "",
+              externalUrl: "",
+              driveUrl: ""
+            }
+          ]
+        }
+      ]
+    }
+  }
+};
+
+  </script>
+  <script>
+/**
+ * ============================================================================
+ *  BEZALEL TAN (BEZ) — MULTI-PAGE PORTFOLIO APPLICATION
+ * ============================================================================
+ *  Zero-dependency vanilla JavaScript powering all 12 static routes AND
+ *  hash-routed multi-page navigation inside Google Sites Embed:
+ *  - Shared Header (Home, About, Polytechnic dropdown, ITE dropdown, Contact,
+ *    Theme toggle, Mobile drawer) with active page & active dropdown states
+ *  - Dedicated page views rendered into #page-main based on data-page / hash
+ *  - Shared Footer (#site-footer)
+ *  - Click-to-zoom Image Lightbox, PDF Preview, Slides & Honors Modals
+ *  - Sandboxed-safe Dark/Light theme toggle
+ * ============================================================================
+ */
+
+(function () {
+  "use strict";
+
+  var DATA = window.PORTFOLIO_DATA;
+  if (!DATA) {
+    return;
+  }
+
+  /* --------------------------------------------------------------------------
+     1. Route Definitions & Environment Helpers
+     -------------------------------------------------------------------------- */
+  var STORAGE_KEY = "bez-portfolio-theme";
+  var itemRegistry = {};
+  var lastFocusedElement = null;
+
+  var ROUTES = {
+    home: {
+      page: "home",
+      path: "",
+      hash: "#/",
+      title: "Bezalel Tan (Bez) | Polytechnic & ITE Portfolio",
+      navGroup: "home"
+    },
+    about: {
+      page: "about",
+      path: "about/",
+      hash: "#/about",
+      title: "About & Education | Bezalel Tan (Bez)",
+      navGroup: "about"
+    },
+    "poly-projects": {
+      page: "poly-projects",
+      path: "poly/projects/",
+      hash: "#/poly/projects",
+      title: "Polytechnic Projects | Bezalel Tan (Bez)",
+      navGroup: "polytechnic",
+      sectionKey: "poly",
+      tabId: "projects"
+    },
+    "poly-certs": {
+      page: "poly-certs",
+      path: "poly/certs/",
+      hash: "#/poly/certs",
+      title: "Polytechnic Certifications | Bezalel Tan (Bez)",
+      navGroup: "polytechnic",
+      sectionKey: "poly",
+      tabId: "certifications"
+    },
+    "poly-contributions": {
+      page: "poly-contributions",
+      path: "poly/contributions/",
+      hash: "#/poly/contributions",
+      title: "Polytechnic Contributions | Bezalel Tan (Bez)",
+      navGroup: "polytechnic",
+      sectionKey: "poly",
+      tabId: "contributions"
+    },
+    "poly-honors": {
+      page: "poly-honors",
+      path: "poly/honors/",
+      hash: "#/poly/honors",
+      title: "Polytechnic Director's List & Honors | Bezalel Tan (Bez)",
+      navGroup: "polytechnic",
+      sectionKey: "poly",
+      tabId: "honors"
+    },
+    "ite-projects": {
+      page: "ite-projects",
+      path: "ite/projects/",
+      hash: "#/ite/projects",
+      title: "ITE Projects | Bezalel Tan (Bez)",
+      navGroup: "ite",
+      sectionKey: "ite",
+      tabId: "projects"
+    },
+    "ite-certs": {
+      page: "ite-certs",
+      path: "ite/certs/",
+      hash: "#/ite/certs",
+      title: "ITE Certifications | Bezalel Tan (Bez)",
+      navGroup: "ite",
+      sectionKey: "ite",
+      tabId: "certifications"
+    },
+    "ite-contributions": {
+      page: "ite-contributions",
+      path: "ite/contributions/",
+      hash: "#/ite/contributions",
+      title: "ITE Contributions & CCA | Bezalel Tan (Bez)",
+      navGroup: "ite",
+      sectionKey: "ite",
+      tabId: "contributions"
+    },
+    "ite-honors": {
+      page: "ite-honors",
+      path: "ite/honors/",
+      hash: "#/ite/honors",
+      title: "ITE Internship & Honors | Bezalel Tan (Bez)",
+      navGroup: "ite",
+      sectionKey: "ite",
+      tabId: "honors"
+    },
+    contact: {
+      page: "contact",
+      path: "contact/",
+      hash: "#/contact",
+      title: "Contact | Bezalel Tan (Bez)",
+      navGroup: "contact"
+    },
+    "404": {
+      page: "404",
+      path: "",
+      hash: "#/404",
+      title: "Page Not Found | Bezalel Tan (Bez)",
+      navGroup: ""
+    }
+  };
+
+  var POLY_NAV_PAGES = [
+    { page: "poly-projects", tabId: "projects", label: "Projects" },
+    { page: "poly-certs", tabId: "certifications", label: "Certifications" },
+    { page: "poly-contributions", tabId: "contributions", label: "Contributions" },
+    { page: "poly-honors", tabId: "honors", label: "Director's List & Honors" }
+  ];
+
+  var ITE_NAV_PAGES = [
+    { page: "ite-projects", tabId: "projects", label: "Projects" },
+    { page: "ite-certs", tabId: "certifications", label: "Certifications" },
+    { page: "ite-contributions", tabId: "contributions", label: "Contributions & CCA" },
+    { page: "ite-honors", tabId: "honors", label: "Internship & Honors" }
+  ];
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeStorageGet(key) {
+    try {
+      return window.localStorage ? window.localStorage.getItem(key) : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(key, value);
+      }
+    } catch (err) {
+      // Ignore SecurityError in sandboxed Google Sites iframes
+    }
+  }
+
+  function isEmbeddedMode() {
+    if (window.IS_GOOGLE_SITES_EMBED === true) {
+      return true;
+    }
+    try {
+      var host = window.location.hostname || "";
+      var proto = window.location.protocol || "";
+      if (
+        proto === "about:" ||
+        proto === "data:" ||
+        host.indexOf("googleusercontent.com") !== -1 ||
+        host.indexOf("sites.google.com") !== -1
+      ) {
+        return true;
+      }
+    } catch (err) {
+      return true;
+    }
+    return false;
+  }
+
+  function isFileProtocol() {
+    try {
+      return window.location.protocol === "file:";
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function getBasePath() {
+    var base = document.body ? document.body.getAttribute("data-base") : "./";
+    if (!base) {
+      return "./";
+    }
+    return base.charAt(base.length - 1) === "/" ? base : base + "/";
+  }
+
+  function routeHref(pageId) {
+    var route = ROUTES[pageId] || ROUTES.home;
+    if (isEmbeddedMode()) {
+      return route.hash;
+    }
+    var base = getBasePath();
+    if (isFileProtocol()) {
+      return base + route.path + "index.html";
+    }
+    return base + route.path;
+  }
+
+  function resolveAssetUrl(path) {
+    var raw = path ? String(path).trim() : "";
+    if (!raw) {
+      return "";
+    }
+    if (
+      /^https?:\/\//i.test(raw) ||
+      raw.indexOf("data:") === 0 ||
+      raw.indexOf("/") === 0
+    ) {
+      return raw;
+    }
+    return getBasePath() + raw;
+  }
+
+  function getDocumentUrl(item) {
+    var driveUrl = item && item.driveUrl ? String(item.driveUrl).trim() : "";
+    if (driveUrl) {
+      return driveUrl;
+    }
+    return resolveAssetUrl(item && item.filePath);
+  }
+
+  function hasUsableDocumentUrl(item) {
+    var driveUrl = item && item.driveUrl ? String(item.driveUrl).trim() : "";
+    if (driveUrl) {
+      return true;
+    }
+    var filePath = item && item.filePath ? String(item.filePath).trim() : "";
+    if (!filePath) {
+      return false;
+    }
+    if (
+      isEmbeddedMode() &&
+      filePath.indexOf("assets/") === 0 &&
+      item.type !== "image"
+    ) {
+      return false;
+    }
+    return true;
+  }
+
+  function toDrivePreviewUrl(url) {
+    if (!url) {
+      return "";
+    }
+    var match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+    if (match && match[1]) {
+      return "https://drive.google.com/file/d/" + match[1] + "/preview";
+    }
+    return url;
+  }
+
+  function getSectionTab(sectionKey, tabId) {
+    var section = DATA.sections && DATA.sections[sectionKey];
+    if (!section || !Array.isArray(section.tabs)) {
+      return null;
+    }
+    for (var i = 0; i < section.tabs.length; i++) {
+      if (section.tabs[i].id === tabId) {
+        return section.tabs[i];
+      }
+    }
+    return null;
+  }
+
+  function getTabCount(sectionKey, tabId) {
+    var tab = getSectionTab(sectionKey, tabId);
+    return tab && Array.isArray(tab.items) ? tab.items.length : 0;
+  }
+
+  function resolveCurrentPage() {
+    if (isEmbeddedMode()) {
+      var rawHash = (window.location.hash || "").replace(/^#\/?/, "").replace(/\/+$/, "");
+      if (!rawHash) {
+        return "home";
+      }
+      var hashMap = {
+        home: "home",
+        about: "about",
+        "poly/projects": "poly-projects",
+        "poly/certs": "poly-certs",
+        "poly/contributions": "poly-contributions",
+        "poly/honors": "poly-honors",
+        "ite/projects": "ite-projects",
+        "ite/certs": "ite-certs",
+        "ite/contributions": "ite-contributions",
+        "ite/honors": "ite-honors",
+        contact: "contact"
+      };
+      return hashMap[rawHash] || "404";
+    }
+    var attr = document.body ? document.body.getAttribute("data-page") : "home";
+    return ROUTES[attr] ? attr : "home";
+  }
+
+  /* --------------------------------------------------------------------------
+     2. Inline SVG Icons
+     -------------------------------------------------------------------------- */
+  var ICONS = {
+    chevron:
+      '<svg class="chevron-icon" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
+      '<path d="M5.5 7.75L10 12.25L14.5 7.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+      "</svg>",
+    sun:
+      '<svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8" />' +
+      '<path d="M12 2.5V5M12 19V21.5M4.5 12H2M22 12H19.5M5.64 5.64L7.4 7.4M16.6 16.6L18.36 18.36M18.36 5.64L16.6 7.4M7.4 16.6L5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />' +
+      "</svg>",
+    moon:
+      '<svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+      "</svg>",
+    menu:
+      '<svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />' +
+      "</svg>",
+    zoom:
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />' +
+      '<path d="M20 20L16.2 16.2M11 8V14M8 11H14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />' +
+      "</svg>",
+    pdf:
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+      '<path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+      "</svg>",
+    pptx:
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8" />' +
+      '<path d="M8 21h8M12 17v4M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />' +
+      "</svg>",
+    link:
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<rect x="2" y="6" width="20" height="12" rx="4" stroke="currentColor" stroke-width="1.8" />' +
+      '<path d="M8 10v4M6 12h4M15.5 11h.01M18 13h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />' +
+      "</svg>",
+    award:
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<circle cx="12" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.8" />' +
+      '<path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+      "</svg>",
+    empty:
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+      '<path d="M12 11v4M10 13h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />' +
+      "</svg>",
+    external:
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<path d="M14 5h5v5M10 14L19 5M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />' +
+      "</svg>",
+    arrowRight:
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />' +
+      "</svg>",
+    email:
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8" />' +
+      '<path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+      "</svg>",
+    linkedin:
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2V9Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+      '<circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.8" />' +
+      "</svg>",
+    github:
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+      "</svg>"
+  };
+
+  /* --------------------------------------------------------------------------
+     3. Theme Management (Sandboxed-Safe)
+     -------------------------------------------------------------------------- */
+  function syncThemeButton() {
+    var toggleBtn = document.getElementById("theme-toggle");
+    if (!toggleBtn) {
+      return;
+    }
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    toggleBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    toggleBtn.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+  }
+
+  function applyTheme(theme) {
+    if (theme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    syncThemeButton();
+  }
+
+  function initTheme() {
+    var saved = safeStorageGet(STORAGE_KEY);
+    applyTheme(saved === "dark" ? "dark" : "light");
+  }
+
+  /* --------------------------------------------------------------------------
+     4. Shared Header (#site-header) & Footer (#site-footer)
+     -------------------------------------------------------------------------- */
+  function renderHeader(currentPage) {
+    var header = document.getElementById("site-header");
+    if (!header) {
+      return;
+    }
+
+    var route = ROUTES[currentPage] || ROUTES.home;
+    var navGroup = route.navGroup;
+
+    var polyDropdownItems = POLY_NAV_PAGES.map(function (item) {
+      var isActive = currentPage === item.page;
+      var count = getTabCount("poly", item.tabId);
+      return (
+        '<a href="' +
+        escapeHtml(routeHref(item.page)) +
+        '" class="dropdown-item' +
+        (isActive ? " active" : "") +
+        '" data-jump-section="polytechnic" role="menuitem"' +
+        (isActive ? ' aria-current="page"' : "") +
+        ">" +
+        "<span>" +
+        escapeHtml(item.label) +
+        "</span>" +
+        '<span class="tab-count">' +
+        count +
+        "</span>" +
+        "</a>"
+      );
+    }).join("");
+
+    var iteDropdownItems = ITE_NAV_PAGES.map(function (item) {
+      var isActive = currentPage === item.page;
+      var count = getTabCount("ite", item.tabId);
+      return (
+        '<a href="' +
+        escapeHtml(routeHref(item.page)) +
+        '" class="dropdown-item' +
+        (isActive ? " active" : "") +
+        '" data-jump-section="ite" role="menuitem"' +
+        (isActive ? ' aria-current="page"' : "") +
+        ">" +
+        "<span>" +
+        escapeHtml(item.label) +
+        "</span>" +
+        '<span class="tab-count">' +
+        count +
+        "</span>" +
+        "</a>"
+      );
+    }).join("");
+
+    var polyMobileItems = POLY_NAV_PAGES.map(function (item) {
+      var isActive = currentPage === item.page;
+      return (
+        '<a href="' +
+        escapeHtml(routeHref(item.page)) +
+        '" class="mobile-sub-btn' +
+        (isActive ? " active" : "") +
+        '" data-jump-section="polytechnic"' +
+        (isActive ? ' aria-current="page"' : "") +
+        ">" +
+        escapeHtml(item.label) +
+        "</a>"
+      );
+    }).join("");
+
+    var iteMobileItems = ITE_NAV_PAGES.map(function (item) {
+      var isActive = currentPage === item.page;
+      return (
+        '<a href="' +
+        escapeHtml(routeHref(item.page)) +
+        '" class="mobile-sub-btn' +
+        (isActive ? " active" : "") +
+        '" data-jump-section="ite"' +
+        (isActive ? ' aria-current="page"' : "") +
+        ">" +
+        escapeHtml(item.label) +
+        "</a>"
+      );
+    }).join("");
+
+    header.innerHTML =
+      '<div class="nav-container">' +
+      '<a href="' +
+      escapeHtml(routeHref("home")) +
+      '" class="brand" aria-label="Bezalel Tan Portfolio Home">' +
+      '<span class="brand-mark" aria-hidden="true">BT</span>' +
+      '<span class="brand-text">Bezalel Tan <span class="brand-nick">Bez</span></span>' +
+      "</a>" +
+      '<nav class="nav-links" aria-label="Primary navigation">' +
+      '<a href="' +
+      escapeHtml(routeHref("home")) +
+      '" class="nav-link' +
+      (navGroup === "home" ? " active" : "") +
+      '"' +
+      (navGroup === "home" ? ' aria-current="page"' : "") +
+      ">Home</a>" +
+      '<a href="' +
+      escapeHtml(routeHref("about")) +
+      '" class="nav-link' +
+      (navGroup === "about" ? " active" : "") +
+      '"' +
+      (navGroup === "about" ? ' aria-current="page"' : "") +
+      ">About</a>" +
+      '<div class="nav-dropdown" data-dropdown="polytechnic">' +
+      '<a href="' +
+      escapeHtml(routeHref("poly-projects")) +
+      '" class="nav-link nav-dropdown-trigger' +
+      (navGroup === "polytechnic" ? " active" : "") +
+      '" aria-haspopup="true" aria-expanded="false">' +
+      "<span>Polytechnic</span>" +
+      ICONS.chevron +
+      "</a>" +
+      '<div class="dropdown-menu" role="menu" aria-label="Polytechnic pages">' +
+      polyDropdownItems +
+      "</div>" +
+      "</div>" +
+      '<div class="nav-dropdown" data-dropdown="ite">' +
+      '<a href="' +
+      escapeHtml(routeHref("ite-projects")) +
+      '" class="nav-link nav-dropdown-trigger' +
+      (navGroup === "ite" ? " active" : "") +
+      '" aria-haspopup="true" aria-expanded="false">' +
+      "<span>ITE</span>" +
+      ICONS.chevron +
+      "</a>" +
+      '<div class="dropdown-menu" role="menu" aria-label="ITE pages">' +
+      iteDropdownItems +
+      "</div>" +
+      "</div>" +
+      '<a href="' +
+      escapeHtml(routeHref("contact")) +
+      '" class="nav-link' +
+      (navGroup === "contact" ? " active" : "") +
+      '"' +
+      (navGroup === "contact" ? ' aria-current="page"' : "") +
+      ">Contact</a>" +
+      "</nav>" +
+      '<div class="nav-controls">' +
+      '<button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle light/dark theme">' +
+      ICONS.sun +
+      ICONS.moon +
+      "</button>" +
+      '<button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">' +
+      ICONS.menu +
+      "</button>" +
+      "</div>" +
+      "</div>" +
+      '<div id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">' +
+      '<div class="mobile-nav-inner">' +
+      '<a href="' +
+      escapeHtml(routeHref("home")) +
+      '" class="mobile-nav-link' +
+      (navGroup === "home" ? " active" : "") +
+      '"' +
+      (navGroup === "home" ? ' aria-current="page"' : "") +
+      ">Home</a>" +
+      '<a href="' +
+      escapeHtml(routeHref("about")) +
+      '" class="mobile-nav-link' +
+      (navGroup === "about" ? " active" : "") +
+      '"' +
+      (navGroup === "about" ? ' aria-current="page"' : "") +
+      ">About</a>" +
+      '<div class="mobile-nav-group group-poly">' +
+      '<span class="mobile-nav-group-title">Polytechnic</span>' +
+      '<div class="mobile-sub-links">' +
+      polyMobileItems +
+      "</div>" +
+      "</div>" +
+      '<div class="mobile-nav-group group-ite">' +
+      '<span class="mobile-nav-group-title">ITE</span>' +
+      '<div class="mobile-sub-links">' +
+      iteMobileItems +
+      "</div>" +
+      "</div>" +
+      '<a href="' +
+      escapeHtml(routeHref("contact")) +
+      '" class="mobile-nav-link' +
+      (navGroup === "contact" ? " active" : "") +
+      '"' +
+      (navGroup === "contact" ? ' aria-current="page"' : "") +
+      ">Contact</a>" +
+      "</div>" +
+      "</div>";
+
+    syncThemeButton();
+  }
+
+  function renderFooter() {
+    var footer = document.getElementById("site-footer");
+    if (!footer) {
+      return;
+    }
+
+    footer.innerHTML =
+      '<div class="container footer-inner">' +
+      '<p class="footer-copy">&copy; 2026 Bezalel Tan (Bez). Polytechnic &amp; ITE Portfolio.</p>' +
+      '<nav class="footer-nav" aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">' +
+      '<a href="' +
+      escapeHtml(routeHref("home")) +
+      '" class="footer-top-link">Home</a>' +
+      '<a href="' +
+      escapeHtml(routeHref("about")) +
+      '" class="footer-top-link">About</a>' +
+      '<a href="' +
+      escapeHtml(routeHref("poly-certs")) +
+      '" class="footer-top-link">Polytechnic</a>' +
+      '<a href="' +
+      escapeHtml(routeHref("ite-projects")) +
+      '" class="footer-top-link">ITE</a>' +
+      '<a href="' +
+      escapeHtml(routeHref("contact")) +
+      '" class="footer-top-link">Contact</a>' +
+      "</nav>" +
+      "</div>";
+  }
+
+  /* --------------------------------------------------------------------------
+     5. Reusable Card & Section Building Blocks
+     -------------------------------------------------------------------------- */
+  function buildEducationHtml() {
+    if (!Array.isArray(DATA.education)) {
+      return "";
+    }
+    return DATA.education
+      .map(function (edu) {
+        var level = edu.level === "ite" ? "ite" : "poly";
+        var programLine = edu.program || "";
+        if (edu.school) {
+          programLine += " · " + edu.school;
+        }
+        var highlightsHtml = Array.isArray(edu.highlights)
+          ? '<ul class="timeline-highlights">' +
+            edu.highlights
+              .map(function (point) {
+                return "<li>" + escapeHtml(point) + "</li>";
+              })
+              .join("") +
+            "</ul>"
+          : "";
+
+        return (
+          '<article class="timeline-item timeline-' +
+          escapeHtml(level) +
+          '" data-level="' +
+          escapeHtml(level) +
+          '">' +
+          '<span class="timeline-dot" aria-hidden="true"></span>' +
+          '<div class="timeline-top">' +
+          '<span class="timeline-period">' +
+          escapeHtml(edu.period) +
+          "</span>" +
+          '<span class="timeline-badge">' +
+          escapeHtml(edu.status) +
+          "</span>" +
+          "</div>" +
+          '<h3 class="timeline-school">' +
+          escapeHtml(edu.institution) +
+          "</h3>" +
+          '<p class="timeline-program">' +
+          escapeHtml(programLine) +
+          "</p>" +
+          highlightsHtml +
+          "</article>"
+        );
+      })
+      .join("");
+  }
+
+  function buildSkillsHtml() {
+    if (!Array.isArray(DATA.skills)) {
+      return "";
+    }
+    return DATA.skills
+      .map(function (group) {
+        var tagsHtml = Array.isArray(group.items)
+          ? group.items
+              .map(function (skill) {
+                return '<span class="tag">' + escapeHtml(skill) + "</span>";
+              })
+              .join("")
+          : "";
+
+        return (
+          '<article class="skill-card">' +
+          '<h3 class="skill-card-title">' +
+          escapeHtml(group.category) +
+          "</h3>" +
+          '<div class="skill-tags">' +
+          tagsHtml +
+          "</div>" +
+          "</article>"
+        );
+      })
+      .join("");
+  }
+
+  function buildContactCardsHtml() {
+    var contact = DATA.profile && DATA.profile.contact;
+    if (!contact) {
+      return "";
+    }
+
+    var cards = [];
+    if (contact.email) {
+      cards.push({
+        label: "Email",
+        value: contact.email,
+        href: "mailto:" + contact.email,
+        icon: ICONS.email,
+        external: false
+      });
+    }
+    if (contact.linkedin) {
+      cards.push({
+        label: "LinkedIn",
+        value: contact.linkedin.replace(/^https?:\/\/(www\.)?/i, ""),
+        href: contact.linkedin,
+        icon: ICONS.linkedin,
+        external: true
+      });
+    }
+    if (contact.github) {
+      cards.push({
+        label: "GitHub",
+        value: contact.github.replace(/^https?:\/\/(www\.)?/i, ""),
+        href: contact.github,
+        icon: ICONS.github,
+        external: true
+      });
+    }
+
+    return cards
+      .map(function (card) {
+        var targetAttrs = card.external
+          ? ' target="_blank" rel="noopener noreferrer"'
+          : "";
+
+        return (
+          '<a href="' +
+          escapeHtml(card.href) +
+          '" class="contact-card"' +
+          targetAttrs +
+          ">" +
+          '<span class="contact-icon" aria-hidden="true">' +
+          card.icon +
+          "</span>" +
+          '<span class="contact-info">' +
+          '<span class="contact-label">' +
+          escapeHtml(card.label) +
+          "</span>" +
+          '<span class="contact-value">' +
+          escapeHtml(card.value) +
+          "</span>" +
+          "</span>" +
+          "</a>"
+        );
+      })
+      .join("");
+  }
+
+  function renderCardMedia(item) {
+    var type = item.type || "award";
+    var titleEsc = escapeHtml(item.title);
+    var idEsc = escapeHtml(item.id);
+    var imgSrc = resolveAssetUrl(item.filePath);
+
+    if (type === "image" && imgSrc) {
+      return (
+        '<div class="card-media card-media--image is-clickable" role="button" tabindex="0" ' +
+        'data-action="preview" data-item-id="' +
+        idEsc +
+        '" aria-label="Preview image for ' +
+        titleEsc +
+        '">' +
+        '<img src="' +
+        escapeHtml(imgSrc) +
+        '" alt="' +
+        titleEsc +
+        '" loading="lazy" />' +
+        '<div class="card-zoom-overlay">' +
+        '<span class="card-zoom-badge">' +
+        ICONS.zoom +
+        "<span>Click to Zoom</span></span>" +
+        "</div>" +
+        "</div>"
+      );
+    }
+
+    var bannerMeta = {
+      pdf: { icon: ICONS.pdf, label: "PDF Document", clickable: true },
+      pptx: { icon: ICONS.pptx, label: "Presentation Slides", clickable: true },
+      link: { icon: ICONS.link, label: "Interactive · Live", clickable: false },
+      award: { icon: ICONS.award, label: "Honors & Recognition", clickable: true }
+    };
+
+    var meta = bannerMeta[type] || bannerMeta.award;
+    var interactiveAttrs = meta.clickable
+      ? ' role="button" tabindex="0" data-action="preview" data-item-id="' +
+        idEsc +
+        '" aria-label="View details for ' +
+        titleEsc +
+        '"'
+      : "";
+
+    return (
+      '<div class="card-media card-media--' +
+      escapeHtml(type) +
+      (meta.clickable ? " is-clickable" : "") +
+      '"' +
+      interactiveAttrs +
+      ">" +
+      '<div class="card-banner type-' +
+      escapeHtml(type) +
+      '">' +
+      '<span class="card-type-icon" aria-hidden="true">' +
+      meta.icon +
+      "</span>" +
+      '<span class="card-type-label">' +
+      escapeHtml(meta.label) +
+      "</span>" +
+      "</div>" +
+      "</div>"
+    );
+  }
+
+  function renderCardActions(item) {
+    var type = item.type || "award";
+    var idEsc = escapeHtml(item.id);
+    var docUrl = getDocumentUrl(item);
+    var canOpenDoc = hasUsableDocumentUrl(item);
+    var extUrl = item.externalUrl ? String(item.externalUrl).trim() : "";
+    var buttons = [];
+
+    if (type === "image") {
+      buttons.push(
+        '<button type="button" class="btn-sm btn-primary" data-action="preview" data-item-id="' +
+          idEsc +
+          '">Preview</button>'
+      );
+      if (extUrl) {
+        buttons.push(
+          '<a href="' +
+            escapeHtml(extUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm">Verify ' +
+            ICONS.external +
+            "</a>"
+        );
+      } else if (docUrl) {
+        buttons.push(
+          '<a href="' +
+            escapeHtml(docUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm">Open Image ' +
+            ICONS.external +
+            "</a>"
+        );
+      }
+    } else if (type === "pdf") {
+      buttons.push(
+        '<button type="button" class="btn-sm btn-primary" data-action="preview" data-item-id="' +
+          idEsc +
+          '">Preview PDF</button>'
+      );
+      if (canOpenDoc) {
+        buttons.push(
+          '<a href="' +
+            escapeHtml(docUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm">View / Download ' +
+            ICONS.external +
+            "</a>"
+        );
+      }
+    } else if (type === "pptx") {
+      buttons.push(
+        '<button type="button" class="btn-sm btn-primary" data-action="preview" data-item-id="' +
+          idEsc +
+          '">Project Details</button>'
+      );
+      if (canOpenDoc) {
+        buttons.push(
+          '<a href="' +
+            escapeHtml(docUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm">Download / View Slides ' +
+            ICONS.external +
+            "</a>"
+        );
+      }
+    } else if (type === "link") {
+      if (extUrl) {
+        buttons.push(
+          '<a href="' +
+            escapeHtml(extUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Play / Open Live ' +
+            ICONS.external +
+            "</a>"
+        );
+      }
+      buttons.push(
+        '<button type="button" class="btn-sm" data-action="preview" data-item-id="' +
+          idEsc +
+          '">Details</button>'
+      );
+    } else {
+      buttons.push(
+        '<button type="button" class="btn-sm" data-action="preview" data-item-id="' +
+          idEsc +
+          '">View Details</button>'
+      );
+      if (item.driveUrl && String(item.driveUrl).trim()) {
+        buttons.push(
+          '<a href="' +
+            escapeHtml(item.driveUrl.trim()) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">View Document ' +
+            ICONS.external +
+            "</a>"
+        );
+      }
+    }
+
+    return '<div class="card-actions">' + buttons.join("") + "</div>";
+  }
+
+  function renderCard(item) {
+    itemRegistry[item.id] = item;
+
+    var tagsHtml =
+      Array.isArray(item.tags) && item.tags.length
+        ? '<div class="card-tags">' +
+          item.tags
+            .map(function (tag) {
+              return '<span class="tag">' + escapeHtml(tag) + "</span>";
+            })
+            .join("") +
+          "</div>"
+        : "";
+
+    return (
+      '<article class="card" data-item-id="' +
+      escapeHtml(item.id) +
+      '" data-item-type="' +
+      escapeHtml(item.type || "award") +
+      '">' +
+      renderCardMedia(item) +
+      '<div class="card-body">' +
+      '<div class="card-meta">' +
+      '<span class="card-issuer">' +
+      escapeHtml(item.issuer) +
+      "</span>" +
+      '<span class="card-date">' +
+      escapeHtml(item.date) +
+      "</span>" +
+      "</div>" +
+      '<h2 class="card-title">' +
+      escapeHtml(item.title) +
+      "</h2>" +
+      '<p class="card-desc">' +
+      escapeHtml(item.description) +
+      "</p>" +
+      tagsHtml +
+      renderCardActions(item) +
+      "</div>" +
+      "</article>"
+    );
+  }
+
+  function renderEmptyState(tab) {
+    var title = tab.emptyTitle || "Coming Soon";
+    var message =
+      tab.emptyMessage || "New items will be added to this section soon.";
+
+    return (
+      '<div class="empty-state">' +
+      '<div class="empty-state-icon" aria-hidden="true">' +
+      ICONS.empty +
+      "</div>" +
+      '<h2 class="empty-state-title">' +
+      escapeHtml(title) +
+      "</h2>" +
+      '<p class="empty-state-desc">' +
+      escapeHtml(message) +
+      "</p>" +
+      "</div>"
+    );
+  }
+
+  /* --------------------------------------------------------------------------
+     6. Page Views (Home, About, Poly/ITE Subpages, Contact, 404)
+     -------------------------------------------------------------------------- */
+  function renderHomePage() {
+    var poly = DATA.sections && DATA.sections.poly;
+    var ite = DATA.sections && DATA.sections.ite;
+
+    var polyLinksHtml = POLY_NAV_PAGES.map(function (item) {
+      return (
+        '<a href="' +
+        escapeHtml(routeHref(item.page)) +
+        '" class="overview-link">' +
+        "<span>" +
+        escapeHtml(item.label) +
+        "</span>" +
+        '<span class="tab-count">' +
+        getTabCount("poly", item.tabId) +
+        "</span>" +
+        "</a>"
+      );
+    }).join("");
+
+    var iteLinksHtml = ITE_NAV_PAGES.map(function (item) {
+      return (
+        '<a href="' +
+        escapeHtml(routeHref(item.page)) +
+        '" class="overview-link">' +
+        "<span>" +
+        escapeHtml(item.label) +
+        "</span>" +
+        '<span class="tab-count">' +
+        getTabCount("ite", item.tabId) +
+        "</span>" +
+        "</a>"
+      );
+    }).join("");
+
+    return (
+      '<section class="hero">' +
+      '<div class="container hero-inner">' +
+      '<div class="status-pill">' +
+      '<span class="status-dot" aria-hidden="true"></span>' +
+      "<span>Nanyang Polytechnic · Diploma in Information Technology</span>" +
+      "</div>" +
+      '<h1 class="hero-title">Bezalel Tan <span class="hero-nick">(Bez)</span></h1>' +
+      '<p class="hero-subtitle">' +
+      escapeHtml(
+        (DATA.profile && DATA.profile.summary) ||
+          "Information Technology student at Nanyang Polytechnic building on an ITE College Central Higher Nitec in Immersive Applications & Game foundation."
+      ) +
+      "</p>" +
+      '<div class="hero-highlights" aria-label="Key academic highlights">' +
+      '<span class="hero-chip hero-chip-poly">NYP School of IT · Director\'s List</span>' +
+      '<span class="hero-chip hero-chip-ite">ITE Net GPA 3.9 · CCA Gold</span>' +
+      '<span class="hero-chip">Web, Cloud, AI &amp; Interactive Media</span>' +
+      "</div>" +
+      '<div class="hero-actions">' +
+      '<a href="' +
+      escapeHtml(routeHref("poly-certs")) +
+      '" class="btn btn-poly">Explore Polytechnic ' +
+      ICONS.arrowRight +
+      "</a>" +
+      '<a href="' +
+      escapeHtml(routeHref("ite-projects")) +
+      '" class="btn btn-ite">Explore ITE ' +
+      ICONS.arrowRight +
+      "</a>" +
+      '<a href="' +
+      escapeHtml(routeHref("about")) +
+      '" class="btn btn-ghost">About &amp; Education</a>' +
+      "</div>" +
+      "</div>" +
+      "</section>" +
+      '<section class="overview-section">' +
+      '<div class="container">' +
+      '<div class="section-header">' +
+      '<span class="section-eyebrow">Portfolio Directory</span>' +
+      '<h2 class="section-title">Explore by Academic Journey</h2>' +
+      '<p class="section-subtitle">Jump directly to dedicated pages for Polytechnic and ITE projects, certifications, community contributions, and academic honors.</p>' +
+      "</div>" +
+      '<div class="overview-grid">' +
+      '<article class="overview-card overview-card-poly">' +
+      '<div class="overview-card-header">' +
+      '<span class="section-badge badge-poly">' +
+      escapeHtml((poly && poly.badge) || "Current · School of IT") +
+      "</span>" +
+      '<h3 class="overview-card-title">Polytechnic</h3>' +
+      '<p class="overview-card-subtitle">' +
+      escapeHtml(
+        (poly && poly.subtitle) ||
+          "Nanyang Polytechnic · Diploma in Information Technology"
+      ) +
+      "</p>" +
+      "</div>" +
+      '<p class="overview-card-desc">Current Diploma in Information Technology journey at NYP — Director\'s List (AY 2026/27 Sem 1), AWS &amp; GDG workshops, and community digital literacy volunteering.</p>' +
+      '<div class="overview-links">' +
+      polyLinksHtml +
+      "</div>" +
+      "</article>" +
+      '<article class="overview-card overview-card-ite">' +
+      '<div class="overview-card-header">' +
+      '<span class="section-badge badge-ite">' +
+      escapeHtml((ite && ite.badge) || "2023 – 2025 · Net GPA 3.9 · CCA Gold") +
+      "</span>" +
+      '<h3 class="overview-card-title">ITE</h3>' +
+      '<p class="overview-card-subtitle">' +
+      escapeHtml(
+        (ite && ite.subtitle) ||
+          "ITE College Central · Higher Nitec in Immersive Applications & Game"
+      ) +
+      "</p>" +
+      "</div>" +
+      '<p class="overview-card-desc">Graduated with Net GPA 3.9 and CCA Gold Honors — spanning Unity 3D game dev, UX &amp; web projects, AI4I &amp; Google IT certifications, 7-month IT internship, and MOE Edusave awards.</p>' +
+      '<div class="overview-links">' +
+      iteLinksHtml +
+      "</div>" +
+      "</article>" +
+      "</div>" +
+      '<div class="overview-quick-row">' +
+      '<article class="overview-card">' +
+      '<div class="overview-card-header">' +
+      '<span class="section-eyebrow">Profile &amp; Skills</span>' +
+      '<h3 class="overview-card-title">About &amp; Education</h3>' +
+      '<p class="overview-card-desc">View my Polytechnic-to-ITE education timeline and grouped technical competencies across Web, Cloud, AI, Game/UX, and IT Security.</p>' +
+      "</div>" +
+      '<div style="margin-top:auto;">' +
+      '<a href="' +
+      escapeHtml(routeHref("about")) +
+      '" class="btn btn-ghost">View About &amp; Education ' +
+      ICONS.arrowRight +
+      "</a>" +
+      "</div>" +
+      "</article>" +
+      '<article class="overview-card">' +
+      '<div class="overview-card-header">' +
+      '<span class="section-eyebrow">Connect</span>' +
+      '<h3 class="overview-card-title">Get in Touch</h3>' +
+      '<p class="overview-card-desc">Open to internships, software and web projects, and collaboration opportunities in Singapore. Reach out via Email, LinkedIn, or GitHub.</p>' +
+      "</div>" +
+      '<div style="margin-top:auto;">' +
+      '<a href="' +
+      escapeHtml(routeHref("contact")) +
+      '" class="btn btn-ghost">Go to Contact ' +
+      ICONS.arrowRight +
+      "</a>" +
+      "</div>" +
+      "</article>" +
+      "</div>" +
+      "</div>" +
+      "</section>"
+    );
+  }
+
+  function renderAboutPage() {
+    return (
+      '<section class="page-hero">' +
+      '<div class="container">' +
+      '<nav class="breadcrumb" aria-label="Breadcrumb">' +
+      '<a href="' +
+      escapeHtml(routeHref("home")) +
+      '">Home</a>' +
+      '<span class="breadcrumb-sep" aria-hidden="true">/</span>' +
+      '<span class="breadcrumb-current" aria-current="page">About &amp; Education</span>' +
+      "</nav>" +
+      '<span class="section-eyebrow">Profile &amp; Background</span>' +
+      '<h1 class="section-title">About &amp; Education</h1>' +
+      '<p class="section-subtitle">' +
+      escapeHtml(
+        (DATA.profile && DATA.profile.summary) ||
+          "Passionate about building practical web applications, interactive experiences, and reliable IT systems."
+      ) +
+      "</p>" +
+      "</div>" +
+      "</section>" +
+      '<section class="about-section">' +
+      '<div class="container">' +
+      '<div class="about-grid">' +
+      '<div class="about-column">' +
+      '<h2 class="about-subheading">Education Timeline</h2>' +
+      '<div id="education-timeline" class="timeline" aria-label="Education history">' +
+      buildEducationHtml() +
+      "</div>" +
+      "</div>" +
+      '<div class="about-column">' +
+      '<h2 class="about-subheading">Skills &amp; Competencies</h2>' +
+      '<div id="skills-grid" class="skills-grid" aria-label="Technical and professional skills">' +
+      buildSkillsHtml() +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</section>"
+    );
+  }
+
+  function renderSectionSubpage(route) {
+    var sectionKey = route.sectionKey;
+    var sectionData = DATA.sections && DATA.sections[sectionKey];
+    var tab = getSectionTab(sectionKey, route.tabId);
+    if (!sectionData || !tab) {
+      return renderNotFoundPage();
+    }
+
+    var isPoly = sectionKey === "poly";
+    var sectionClass = isPoly ? "section-poly" : "section-ite";
+    var badgeClass = isPoly ? "badge-poly" : "badge-ite";
+    var siblingPages = isPoly ? POLY_NAV_PAGES : ITE_NAV_PAGES;
+    var firstSiblingPage = isPoly ? "poly-projects" : "ite-projects";
+
+    var pillsHtml = siblingPages
+      .map(function (sib) {
+        var isActive = sib.page === route.page;
+        var count = getTabCount(sectionKey, sib.tabId);
+        return (
+          '<a href="' +
+          escapeHtml(routeHref(sib.page)) +
+          '" class="subnav-pill' +
+          (isActive ? " active" : "") +
+          '"' +
+          (isActive ? ' aria-current="page"' : "") +
+          ">" +
+          "<span>" +
+          escapeHtml(sib.label) +
+          "</span>" +
+          '<span class="tab-count">' +
+          count +
+          "</span>" +
+          "</a>"
+        );
+      })
+      .join("");
+
+    var contentHtml =
+      Array.isArray(tab.items) && tab.items.length > 0
+        ? tab.items.map(renderCard).join("")
+        : renderEmptyState(tab);
+
+    return (
+      '<section class="page-hero ' +
+      sectionClass +
+      '">' +
+      '<div class="container">' +
+      '<nav class="breadcrumb" aria-label="Breadcrumb">' +
+      '<a href="' +
+      escapeHtml(routeHref("home")) +
+      '">Home</a>' +
+      '<span class="breadcrumb-sep" aria-hidden="true">/</span>' +
+      '<a href="' +
+      escapeHtml(routeHref(firstSiblingPage)) +
+      '">' +
+      escapeHtml(sectionData.title) +
+      "</a>" +
+      '<span class="breadcrumb-sep" aria-hidden="true">/</span>' +
+      '<span class="breadcrumb-current" aria-current="page">' +
+      escapeHtml(tab.label) +
+      "</span>" +
+      "</nav>" +
+      '<span class="section-badge ' +
+      badgeClass +
+      '">' +
+      escapeHtml(sectionData.badge) +
+      "</span>" +
+      '<h1 class="section-title">' +
+      escapeHtml(sectionData.title) +
+      " — " +
+      escapeHtml(tab.label) +
+      "</h1>" +
+      '<p class="section-subtitle">' +
+      escapeHtml(sectionData.subtitle) +
+      "</p>" +
+      '<nav class="subnav-pills" aria-label="' +
+      escapeHtml(sectionData.title) +
+      ' categories">' +
+      pillsHtml +
+      "</nav>" +
+      "</div>" +
+      "</section>" +
+      '<section class="subpage-content ' +
+      sectionClass +
+      '">' +
+      '<div class="container">' +
+      '<div class="cards-grid">' +
+      contentHtml +
+      "</div>" +
+      "</div>" +
+      "</section>"
+    );
+  }
+
+  function renderContactPage() {
+    return (
+      '<section class="page-hero">' +
+      '<div class="container">' +
+      '<nav class="breadcrumb" aria-label="Breadcrumb">' +
+      '<a href="' +
+      escapeHtml(routeHref("home")) +
+      '">Home</a>' +
+      '<span class="breadcrumb-sep" aria-hidden="true">/</span>' +
+      '<span class="breadcrumb-current" aria-current="page">Contact</span>' +
+      "</nav>" +
+      '<span class="section-eyebrow">Connect</span>' +
+      '<h1 class="section-title">Contact</h1>' +
+      '<p class="section-subtitle">Interested in internships, software and web projects, or collaboration opportunities in Singapore.</p>' +
+      "</div>" +
+      "</section>" +
+      '<section class="contact-section">' +
+      '<div class="container">' +
+      '<div id="contact-links" class="contact-grid">' +
+      buildContactCardsHtml() +
+      "</div>" +
+      "</div>" +
+      "</section>"
+    );
+  }
+
+  function renderNotFoundPage() {
+    return (
+      '<section class="not-found-section">' +
+      '<div class="container">' +
+      '<div class="not-found-card">' +
+      '<span class="not-found-code">404</span>' +
+      '<h1 class="not-found-title">Page Not Found</h1>' +
+      '<p class="not-found-desc">The page you are looking for doesn\'t exist or may have been moved. Use the links below to explore Bezalel Tan\'s Polytechnic and ITE portfolio.</p>' +
+      '<div class="not-found-actions">' +
+      '<a href="' +
+      escapeHtml(routeHref("home")) +
+      '" class="btn btn-poly">Back to Home</a>' +
+      '<a href="' +
+      escapeHtml(routeHref("ite-projects")) +
+      '" class="btn btn-ite">Explore ITE</a>' +
+      '<a href="' +
+      escapeHtml(routeHref("about")) +
+      '" class="btn btn-ghost">About &amp; Education</a>' +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</section>"
+    );
+  }
+
+  function renderCurrentView() {
+    var currentPage = resolveCurrentPage();
+    var route = ROUTES[currentPage] || ROUTES["404"];
+
+    if (isEmbeddedMode() && route.title) {
+      document.title = route.title;
+    }
+
+    itemRegistry = {};
+    renderHeader(currentPage);
+    renderFooter();
+
+    var mainEl = document.getElementById("page-main");
+    if (!mainEl) {
+      return;
+    }
+
+    if (currentPage === "home") {
+      mainEl.innerHTML = renderHomePage();
+    } else if (currentPage === "about") {
+      mainEl.innerHTML = renderAboutPage();
+    } else if (currentPage === "contact") {
+      mainEl.innerHTML = renderContactPage();
+    } else if (route.sectionKey && route.tabId) {
+      mainEl.innerHTML = renderSectionSubpage(route);
+    } else {
+      mainEl.innerHTML = renderNotFoundPage();
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     7. Preview / Lightbox Modal (#preview-modal)
+     -------------------------------------------------------------------------- */
+  function closeModal() {
+    var modal = document.getElementById("preview-modal");
+    var modalBody = document.getElementById("modal-body");
+    var modalActions = document.getElementById("modal-actions");
+    if (!modal || !modal.classList.contains("open")) {
+      return;
+    }
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    if (modalBody) {
+      modalBody.innerHTML = "";
+    }
+    if (modalActions) {
+      modalActions.innerHTML = "";
+    }
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+      lastFocusedElement.focus();
+    }
+    lastFocusedElement = null;
+  }
+
+  function openModal(item, triggerEl) {
+    var modal = document.getElementById("preview-modal");
+    var modalTitle = document.getElementById("modal-title");
+    var modalMeta = document.getElementById("modal-meta");
+    var modalBody = document.getElementById("modal-body");
+    var modalActions = document.getElementById("modal-actions");
+    var modalClose = document.getElementById("modal-close");
+
+    if (!item || !modal || !modalTitle || !modalMeta || !modalBody || !modalActions) {
+      return;
+    }
+
+    lastFocusedElement = triggerEl || document.activeElement;
+    modalTitle.textContent = item.title || "Preview";
+
+    var metaParts = [];
+    if (item.issuer) {
+      metaParts.push(item.issuer);
+    }
+    if (item.date) {
+      metaParts.push(item.date);
+    }
+    modalMeta.textContent = metaParts.join(" · ");
+
+    var type = item.type || "award";
+    var localFileUrl = resolveAssetUrl(item.filePath);
+    var docUrl = getDocumentUrl(item);
+    var canOpenDoc = hasUsableDocumentUrl(item);
+    var extUrl = item.externalUrl ? String(item.externalUrl).trim() : "";
+    var driveUrl = item.driveUrl ? String(item.driveUrl).trim() : "";
+
+    var tagsHtml =
+      Array.isArray(item.tags) && item.tags.length
+        ? '<div class="modal-tags">' +
+          item.tags
+            .map(function (tag) {
+              return '<span class="tag">' + escapeHtml(tag) + "</span>";
+            })
+            .join("") +
+          "</div>"
+        : "";
+
+    var footerButtons = [];
+
+    if (type === "image" && localFileUrl) {
+      modalBody.innerHTML =
+        '<img src="' +
+        escapeHtml(localFileUrl) +
+        '" alt="' +
+        escapeHtml(item.title) +
+        '" class="modal-preview-img" />';
+
+      if (extUrl) {
+        footerButtons.push(
+          '<a href="' +
+            escapeHtml(extUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm">Verify Credential ' +
+            ICONS.external +
+            "</a>"
+        );
+      }
+      footerButtons.push(
+        '<a href="' +
+          escapeHtml(docUrl || localFileUrl) +
+          '" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Open / Download Image ' +
+          ICONS.external +
+          "</a>"
+      );
+    } else if (type === "pdf") {
+      if (isEmbeddedMode() && driveUrl) {
+        modalBody.innerHTML =
+          '<iframe class="pdf-frame" src="' +
+          escapeHtml(toDrivePreviewUrl(driveUrl)) +
+          '" title="' +
+          escapeHtml(item.title) +
+          '"></iframe>';
+        footerButtons.push(
+          '<a href="' +
+            escapeHtml(driveUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Open in Google Drive ' +
+            ICONS.external +
+            "</a>"
+        );
+      } else if (!isEmbeddedMode() && localFileUrl) {
+        modalBody.innerHTML =
+          '<iframe class="pdf-frame" src="' +
+          escapeHtml(localFileUrl) +
+          '" title="' +
+          escapeHtml(item.title) +
+          '"></iframe>';
+        footerButtons.push(
+          '<a href="' +
+            escapeHtml(driveUrl || localFileUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">' +
+            (driveUrl ? "Open in Google Drive " : "Open / Download PDF ") +
+            ICONS.external +
+            "</a>"
+        );
+      } else if (driveUrl) {
+        modalBody.innerHTML =
+          '<iframe class="pdf-frame" src="' +
+          escapeHtml(toDrivePreviewUrl(driveUrl)) +
+          '" title="' +
+          escapeHtml(item.title) +
+          '"></iframe>';
+        footerButtons.push(
+          '<a href="' +
+            escapeHtml(driveUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Open in Google Drive ' +
+            ICONS.external +
+            "</a>"
+        );
+      } else {
+        modalBody.innerHTML =
+          '<div class="modal-doc-info">' +
+          '<span class="card-type-icon" aria-hidden="true">' +
+          ICONS.pdf +
+          "</span>" +
+          '<p class="modal-desc">' +
+          escapeHtml(item.description) +
+          "</p>" +
+          tagsHtml +
+          '<p class="modal-desc"><strong>Document hosted on Google Drive — link coming soon.</strong> Available upon request.</p>' +
+          "</div>";
+      }
+    } else if (type === "pptx") {
+      var slideNote = canOpenDoc
+        ? "Click the button below to view or download the presentation slides."
+        : "Presentation slides hosted on Google Drive — link coming soon. Available upon request.";
+
+      modalBody.innerHTML =
+        '<div class="modal-doc-info">' +
+        '<span class="card-type-icon" aria-hidden="true">' +
+        ICONS.pptx +
+        "</span>" +
+        '<p class="modal-desc">' +
+        escapeHtml(item.description) +
+        "</p>" +
+        tagsHtml +
+        '<p class="modal-desc">' +
+        escapeHtml(slideNote) +
+        "</p>" +
+        "</div>";
+
+      if (canOpenDoc) {
+        footerButtons.push(
+          '<a href="' +
+            escapeHtml(docUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Download / View Slides ' +
+            ICONS.external +
+            "</a>"
+        );
+      }
+    } else if (type === "link") {
+      modalBody.innerHTML =
+        '<div class="modal-doc-info">' +
+        '<span class="card-type-icon" aria-hidden="true">' +
+        ICONS.link +
+        "</span>" +
+        '<p class="modal-desc">' +
+        escapeHtml(item.description) +
+        "</p>" +
+        tagsHtml +
+        "</div>";
+
+      if (extUrl) {
+        footerButtons.push(
+          '<a href="' +
+            escapeHtml(extUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Play / Open Live ' +
+            ICONS.external +
+            "</a>"
+        );
+      }
+    } else {
+      modalBody.innerHTML =
+        '<div class="modal-doc-info">' +
+        '<span class="card-type-icon" aria-hidden="true">' +
+        ICONS.award +
+        "</span>" +
+        '<p class="modal-desc">' +
+        escapeHtml(item.description) +
+        "</p>" +
+        tagsHtml +
+        '<p class="modal-desc">Official documentation available upon request for privacy protection.</p>' +
+        "</div>";
+
+      if (driveUrl) {
+        footerButtons.push(
+          '<a href="' +
+            escapeHtml(driveUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">View Document ' +
+            ICONS.external +
+            "</a>"
+        );
+      }
+    }
+
+    footerButtons.push(
+      '<button type="button" class="btn-sm" data-modal-dismiss="true">Close</button>'
+    );
+    modalActions.innerHTML = footerButtons.join("");
+
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+
+    if (modalClose) {
+      modalClose.focus();
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     8. Global Event Delegation (Theme, Mobile Nav, Dropdowns, Modals, Hash)
+     -------------------------------------------------------------------------- */
+  function closeMobileNav() {
+    var mobileNav = document.getElementById("mobile-nav");
+    var mobileBtn = document.getElementById("mobile-menu-btn");
+    if (!mobileNav || !mobileBtn) {
+      return;
+    }
+    mobileNav.classList.remove("open");
+    mobileNav.setAttribute("aria-hidden", "true");
+    mobileBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function closeDropdowns() {
+    var openDropdowns = document.querySelectorAll(".nav-dropdown.open");
+    for (var i = 0; i < openDropdowns.length; i++) {
+      openDropdowns[i].classList.remove("open");
+      var trigger = openDropdowns[i].querySelector(".nav-dropdown-trigger");
+      if (trigger) {
+        trigger.setAttribute("aria-expanded", "false");
+      }
+    }
+  }
+
+  function bindGlobalEvents() {
+    document.addEventListener("click", function (event) {
+      // Theme toggle
+      if (event.target.closest("#theme-toggle")) {
+        var isCurrentlyDark =
+          document.documentElement.getAttribute("data-theme") === "dark";
+        var nextTheme = isCurrentlyDark ? "light" : "dark";
+        applyTheme(nextTheme);
+        safeStorageSet(STORAGE_KEY, nextTheme);
+        return;
+      }
+
+      // Mobile drawer toggle
+      if (event.target.closest("#mobile-menu-btn")) {
+        var mobileNav = document.getElementById("mobile-nav");
+        var mobileBtn = document.getElementById("mobile-menu-btn");
+        if (mobileNav && mobileBtn) {
+          var isOpen = mobileNav.classList.toggle("open");
+          mobileNav.setAttribute("aria-hidden", isOpen ? "false" : "true");
+          mobileBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        }
+        return;
+      }
+
+      // Close mobile drawer when clicking a link inside it
+      if (event.target.closest("#mobile-nav a")) {
+        closeMobileNav();
+      }
+
+      // Modal close button, dismiss button, or backdrop
+      var modal = document.getElementById("preview-modal");
+      if (
+        modal &&
+        (event.target === modal ||
+          event.target.closest("#modal-close") ||
+          event.target.closest('[data-modal-dismiss="true"]'))
+      ) {
+        closeModal();
+        return;
+      }
+
+      // Preview triggers on cards
+      var previewTrigger = event.target.closest(
+        '[data-action="preview"][data-item-id]'
+      );
+      if (previewTrigger) {
+        var itemId = previewTrigger.getAttribute("data-item-id");
+        if (itemRegistry[itemId]) {
+          openModal(itemRegistry[itemId], previewTrigger);
+        }
+        return;
+      }
+
+      // Close dropdowns when clicking outside
+      if (!event.target.closest(".nav-dropdown")) {
+        closeDropdowns();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeModal();
+        closeMobileNav();
+        closeDropdowns();
+        return;
+      }
+
+      if (event.key === "Enter" || event.key === " ") {
+        var cardMedia = event.target.closest(
+          '.card-media[data-action="preview"][data-item-id]'
+        );
+        if (cardMedia) {
+          event.preventDefault();
+          var itemId = cardMedia.getAttribute("data-item-id");
+          if (itemRegistry[itemId]) {
+            openModal(itemRegistry[itemId], cardMedia);
+          }
+        }
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860) {
+        closeMobileNav();
+      }
+    });
+
+    // Sticky header elevation on scroll
+    var ticking = false;
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            ticking = false;
+            var header = document.getElementById("site-header");
+            if (header) {
+              header.classList.toggle("scrolled", window.scrollY > 12);
+            }
+          });
+        }
+      },
+      { passive: true }
+    );
+
+    // Hash-routed multi-page navigation inside Google Sites Embed
+    if (isEmbeddedMode()) {
+      window.addEventListener("hashchange", function () {
+        closeModal();
+        closeMobileNav();
+        closeDropdowns();
+        renderCurrentView();
+        window.scrollTo(0, 0);
+      });
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     9. Bootstrap
+     -------------------------------------------------------------------------- */
+  function init() {
+    initTheme();
+    renderCurrentView();
+    bindGlobalEvents();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+</body>
+</html>
